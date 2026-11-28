@@ -12,6 +12,10 @@ A minimal remote MCP server on Cloudflare Workers over Streamable HTTP, with no 
 - `legacy: "stateless"` is set on the handler so clients that still send the old `initialize` handshake can connect. It is still stateless: each request gets a fresh server.
 - Not tested: a request in the new 2026-07-28 format (no `initialize`). Only the old-style handshake was exercised, locally and live.
 
+## Connector icon
+
+`icon.svg` and `icon.png` (512 px) are the Stockroom icon, a pair of shelves with stock boxes. The same SVG lives in `src/icon.ts`, which is the copy the Worker uses: it is declared in the server info (`icons`, as a data URI) and served at `/icon.svg`. Claude and ChatGPT may ignore the server's own icon and show a generic one. If so, upload `icon.png` where the app lets you set a connector icon.
+
 ## Run, test and deploy
 
 Run everything from inside `step-01-hello-world/`.

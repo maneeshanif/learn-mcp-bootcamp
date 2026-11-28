@@ -1,5 +1,6 @@
 import { createMcpHandler } from "agents/mcp/server";
 import { McpServer } from "@modelcontextprotocol/server";
+import { ICON_DATA_URI, ICON_SVG } from "./icon";
 import { registerTools } from "./tools";
 
 /**
@@ -8,7 +9,12 @@ import { registerTools } from "./tools";
  * outlives the request it serves.
  */
 function createServer(): McpServer {
-  const server = new McpServer({ name: "learn-mcp-step-01", version: "1.0.0" });
+  const server = new McpServer({
+    name: "learn-mcp-step-01",
+    title: "Stockroom Step 01",
+    version: "1.0.0",
+    icons: [{ src: ICON_DATA_URI, mimeType: "image/svg+xml", sizes: ["any"] }],
+  });
 
   registerTools(server);
 
@@ -33,6 +39,15 @@ const handler = createMcpHandler(createServer, {
 // a function default export as a WorkerEntrypoint class.
 export default {
   fetch(request, env, ctx) {
+    // The icon is public and static, so it can be fetched and cached freely.
+    if (new URL(request.url).pathname === "/icon.svg") {
+      return new Response(ICON_SVG, {
+        headers: {
+          "Content-Type": "image/svg+xml",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    }
     return handler(request, env, ctx);
   },
 } satisfies ExportedHandler<Env>;
