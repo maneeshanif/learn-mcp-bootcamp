@@ -1,0 +1,50 @@
+import { Client } from "pg";
+
+/**
+ * Who a database call is for. `connectionString` comes from the Hyperdrive binding
+ * (env.HYPERDRIVE.connectionString) and `orgId` from the VERIFIED token, never from tool input.
+ */
+export type TenantContext = { connectionString: string; orgId: string };
+
+/**
+ * The ONLY way tools reach business data (book lessons 19.8 and 19.9).
+ *
+ * It opens a connection, starts a transaction, tells Postgres which company this is with
+ *   set_config('app.tenant_id', $1, true)
+ * (the `true` means "for this transaction only"), runs the tool's queries, and commits. The row-level
+ * security policies compare every row's org_id with that setting, so even a query that forgets its
+ * `WHERE org_id = ...` can only see this company's rows.
+ *
+ * Why `true` (transaction-local) and a parameter, never string-building: the connection behind a pool
+ * is shared by many requests. A session-level setting would still be there for the NEXT request on the
+ * same connection and show it the wrong company. A transaction-local one disappears at COMMIT or ROLLBACK.
+ * And the company goes in as $1, so it can't smuggle SQL in.
+ *
+ * Hyperdrive pools the real connections to Neon. A Worker still opens a short-lived client per call
+ * (a Worker must not keep state between requests), but with Hyperdrive that "connection" is cheap:
+ * it talks to a nearby pooler, not all the way to the database.
+ *
+ * The error listener matters: if Postgres drops the connection while it is idle, pg emits an "error"
+ * event. With no listener that is an unhandled error and the request crashes.
+ */
+export async function forTenant<T>(ctx: TenantContext, work: (db: Client) => Promise<T>): Promise<T> {
+  if (!ctx.orgId) throw new Error("forTenant needs a company. It comes from the verified token.");
+  const client = new Client({ connectionString: ctx.connectionString });
+  client.on("error", (error) => console.error("postgres connection error", error));
+  await client.connect();
+  try {
+    await client.query("BEGIN");
+    try {
+      await client.query("SELECT set_config('app.tenant_id', $1, true)", [ctx.orgId]);
+      const result = await work(client);
+      await client.query("COMMIT");
+      return result;
+    } catch (error) {
+      await client.query("ROLLBACK").catch(() => {});
+      throw error;
+    }
+  } finally {
+    // Closing can fail if the connection is already gone; that is fine.
+    await client.end().catch(() => {});
+  }
+}
