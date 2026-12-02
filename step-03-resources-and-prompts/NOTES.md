@@ -90,6 +90,8 @@ So in both clients the data was reachable through the tools. Resource attachment
 
 ## Tests
 
+After the upstream merge (2026-12-03) the test plugin moved from the renamed `@cloudflare/vitest-pool-workers` to `@cloudflare/vitest-plugin` 1.10.2, as AGENTS.md now says; still 19 of 19 passing.
+
 `test/notes.test.ts` has 19 tests in the Workers runtime: the 10 from step 02, five for resources (listing, reading, delete removes it from the list, error `-32602` for missing and malformed IDs, the template list) and four for the prompt (listed with an optional `tag`, the message names the tools and resources, a tag narrows it, and an over-long tag is rejected).
 
 ## Submission checklist
@@ -102,3 +104,9 @@ So in both clients the data was reachable through the tools. Resource attachment
 - [x] NOTES.md starts with the live `/mcp` URL
 - [x] Tagged `step-03-done`
 - [ ] Submitted through the form
+
+## Reflection
+
+- **What I learned:** tools, resources and prompts are chosen by different parties (the model, the app or user, and the user), so each feature should use the primitive that matches who should decide to use it.
+- **What was hard and how I got past it:** the list-changed notification only reaches clients holding a `subscriptions/listen` stream on the same Worker copy, which I worked through by reading why a stateless handler has nowhere else to push; and neither Claude nor ChatGPT showed a resource picker or prompt menu in what I tried, so the MCP Inspector was how I checked them.
+- **What I will learn next on my own:** how the Skills over MCP extension (step 10) replaces prompts, and how to watch the notification arrive with two curl commands against `npm run dev` (the updated README suggests this; I have not done it yet).
