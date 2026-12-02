@@ -77,10 +77,11 @@ I did not add `@better-auth/sso` (it needs a test identity provider that I do no
 - `npm test`: 37 tests in the Workers runtime. The 19 from step 3 now run as a signed-in user, and 18 are new: 401 and discovery metadata, wrong audience and missing company, first sign-in creates one company with an admin, user A cannot read, list, attach as a resource or delete user B's note, two members of one company cannot see each other's notes, a token for a company you do not belong to gets 403, the admin tool for admins and members (and a role change taking effect at once), the sign-in page's security headers, a tampered consent link, and the metadata fetcher.
 - Live: `/mcp` returns 401 with the discovery header; both discovery documents return the expected JSON; sign-up, sign-in, company and consent work end to end.
 - **ChatGPT:** added as custom MCP server `Step 4` with OAuth. The sign-in opened my own sign-in page, I created a test account (not a real person's), allowed the app, and then asked ChatGPT to save a note, list my notes and list my company's members. It called the tools and the member list showed the one admin. Screenshot: `chatgpt.png` (the sidebar is cropped out).
+- **Claude (claude.ai):** the `Step 4` custom connector was already signed in as the same test account. I asked Claude to save a note, list my notes and list my company's members. It called the connector's tools: the note was saved, the list showed it beside the earlier one, and the member list showed the one admin. Screenshot: `claude.png` (sidebar hidden).
 
 ## Still open
 
-- **Claude (claude.ai and Desktop):** the Claude in Chrome tool refuses to open claude.ai's Settings pages, and the built-in browser was signed out, so I could not add the `Step 4` connector or run the Claude sign-in. `claude.png` is not committed yet. The server is ready: add the connector with the URL at the top.
+- **Claude (claude.ai and Desktop):** done (see Tested).
 - **Project defence recording:** needs a person to record it; link not added.
 - **Reflection:** the three lines below are my draft from what happened in this step; reword them in your own words.
 
@@ -95,11 +96,11 @@ I did not add `@better-auth/sso` (it needs a test identity provider that I do no
 - [x] Fork synced with the bootcamp repo (upstream/main merged before starting)
 - [x] All code in `step-04-auth/` and pushed; no secrets committed (`.dev.vars.example` only)
 - [x] Deployed to my Cloudflare account and the `/mcp` URL works
-- [ ] Works in claude.ai or Claude Desktop (blocked: could not add the connector, see "Still open")
+- [x] Works in claude.ai (connector `Step 4`)
 - [x] Works in ChatGPT (custom MCP server)
 - [ ] Project defence recorded and linked
-- [ ] `claude.png` committed (only `chatgpt.png` so far)
+- [x] `claude.png` and `chatgpt.png` committed
 - [x] NOTES.md starts with the live `/mcp` URL
 - [x] Reflection (draft, to be reworded)
-- [ ] Tagged `step-04-done` (held until the Claude test is done, so the tag lands on the final commit)
+- [x] Tagged `step-04-done`
 - [ ] Submitted through the form
