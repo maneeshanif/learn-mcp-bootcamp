@@ -69,6 +69,8 @@ Run with `npx @modelcontextprotocol/inspector`, transport **Streamable HTTP**, a
 - **Resources tab:** `note://…` for a Karachi Foods follow-up note was listed as "Karachi Foods · follow_up · 2026-11-28", the template "Account note" (`note://{id}`) was listed, and reading it returned the markdown text of the note (`text/markdown`).
 - **Prompts tab:** `summarize_notes` ("Summarize my notes") was listed. Run with `tag` = `Karachi Foods`, it returned one user message that names `list_notes`, `nextCursor`, `get_note` and the `note://<id>` resource, filters to that account or kind, groups by account and puts follow-ups first.
 
+Screenshots (taken 2026-12-03 against the live URL, with the address bar cropped out because it holds the Inspector's session token): `inspector-resources.png` (the two notes, the `Account note` template, and `note://note_a5klttkdtpoe` read as markdown) and `inspector-prompts.png` (`prompts/get summarize_notes` with `tag` = Karachi Foods).
+
 If a client does not show resources or prompts, run these two Inspector checks. If the Inspector shows them and the client does not, the server is fine and that client hasn't shown the feature.
 
 ## Tested in Claude and ChatGPT
