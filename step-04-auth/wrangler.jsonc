@@ -1,0 +1,32 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Each step deploys as its own Worker, so earlier steps stay live while they are graded.
+	"name": "learn-mcp-step-04",
+	"main": "src/index.ts",
+	// The day this step was created. Node.js compatibility is on by default
+	// for dates from 2026-08-04, so no nodejs_compat flag is needed.
+	"compatibility_date": "2026-12-02",
+	// Public settings (not secrets). Local dev overrides BETTER_AUTH_URL in .dev.vars.
+	// This is also the OAuth issuer and the base of the MCP resource URL, so it must be
+	// the exact public address of this Worker.
+	"vars": { "BETTER_AUTH_URL": "https://learn-mcp-step-04.manees7865.workers.dev" },
+	// The notes live in Workers KV. This step has its own namespace, made with
+	// `npx wrangler kv namespace create learn-mcp-step-04-notes`, so earlier steps' notes stay untouched.
+	// Local dev and tests use a simulated KV and ignore the id (it is not a secret anyway).
+	"kv_namespaces": [{ "binding": "NOTES", "id": "5d8a2413f2084e8f8b50e72370109a80" }],
+	// Sign-in data only (users, sessions, companies, OAuth clients and tokens).
+	// Made with `npx wrangler d1 create learn-mcp-step-04-auth`.
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "787b727a-3656-4448-a0b2-58880f2945ff",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Better Auth imports "zod/v4" while the MCP SDK imports "zod". Both would be bundled as two
+	// separate copies and the Worker would stop at startup with "ZodLazy is not a constructor".
+	// Pointing "zod/v4" at "zod" gives the bundle one copy.
+	"alias": { "zod/v4": "zod" },
+	"observability": { "enabled": true }
+}
