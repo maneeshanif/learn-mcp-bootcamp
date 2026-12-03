@@ -1,0 +1,29 @@
+# Copy this file to .dev.vars and fill in real values. .dev.vars is git-ignored.
+# Generate a secret with:  node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=replace-with-a-long-random-string
+# Local dev address. The deployed Worker takes BETTER_AUTH_URL from wrangler.jsonc.
+BETTER_AUTH_URL=http://localhost:8787
+
+# OWNER role (neondb_owner), one connection string per Neon branch: migrations, seeds and the
+# test setup only. The Worker is never given these. Use sslmode=verify-full. Never commit real values.
+# Dev branch (step-09-dev): local `npm run dev` and experiments.
+OWNER_DEV_URL=postgresql://neondb_owner:PASSWORD@HOST/neondb?sslmode=verify-full
+# Test branch (step-09-test): `npm test` wipes it and rebuilds it from db/migrations/ every run.
+OWNER_TEST_URL=postgresql://neondb_owner:PASSWORD@HOST/neondb?sslmode=verify-full
+# Live branch (step-09): only `npm run db:migrate -- deploy` and `db:seed -- <orgId> deploy` read it.
+OWNER_DEPLOY_URL=postgresql://neondb_owner:PASSWORD@HOST/neondb?sslmode=verify-full
+
+# Password for the CONNECTOR role (stockroom_app): the least-privilege role the Worker connects as.
+# The role is created by migration 0005 without a password; `npm run db:migrate` sets this password
+# on the branch it migrates. Generate one with the command above.
+CONNECTOR_PASSWORD=replace-with-another-long-random-string
+
+# No extra variables are needed for the dedicated (enterprise) database: the Acme database
+# `enterprise_acme` lives on each branch above, and its URL is derived from the same OWNER_* URL
+# by swapping the database name (see scripts/tenant-databases.ts). `npm run db:migrate:all` migrates both.
+
+# Step 8: your Cloudflare account id (shown by `npx wrangler whoami`). `npm run embed` and `npm run eval:retrieval` call
+# Workers AI under this account, using your Wrangler login. Or create an API token with the "Workers AI: Read" permission
+# and set WORKERS_AI_API_TOKEN (named so that Wrangler does not pick it up for deploys; keep it in this git-ignored file).
+CLOUDFLARE_ACCOUNT_ID=replace-with-your-account-id
+# WORKERS_AI_API_TOKEN=replace-with-a-workers-ai-read-token
