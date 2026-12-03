@@ -1,0 +1,65 @@
+import { env } from "cloudflare:workers";
+import { forTenant } from "../src/db";
+import { QUESTIONS, QUESTION_NAMES } from "../src/questions";
+import { testEmbedding, toVectorLiteral } from "../src/embed";
+import { COUNT_DOCUMENTS_SQL, FIND_PRODUCTS_BY_MEANING_SQL, SEARCH_PASSAGES_SQL, FIND_CUSTOMER_SQL, FIND_PRODUCTS_SQL, LIST_ORDERS_SQL, SOME_PRODUCTS_SQL, SUMMARY_GROUPS, SUMMARY_TOTAL_SQL, summarySql } from "../src/queries";
+import { ownerRaw } from "./helpers";
+
+/**
+ * The check of the queries THEMSELVES (book lesson 19.12).
+ *
+ * Row-level security hides another company's rows even from a query that forgot its
+ * `WHERE org_id = $1`, so the data matrix passes and never notices the forgotten filter. This check
+ * runs each query twice for company B:
+ *   1. as the OWNER, which bypasses row-level security on Neon, so the query sees exactly what ITS OWN
+ *      WHERE clause lets through;
+ *   2. as the connector through forTenant, where the policy filters on top.
+ * If the two answers differ, the query was leaning on row-level security instead of filtering itself.
+ * It also checks that the SQL text mentions `org_id = $1`.
+ */
+export type NamedQuery = { name: string; sql: string; params: unknown[] };
+
+/** Every business query the tools can run, with parameters that return as many rows as possible. */
+export function businessQueries(orgId: string): NamedQuery[] {
+  const queries: NamedQuery[] = [];
+  for (const name of QUESTION_NAMES) {
+    const q = QUESTIONS[name];
+    queries.push({ name: `answer_business_question:${name}`, sql: q.sql, params: q.ranked ? [orgId, 100] : [orgId] });
+  }
+  queries.push({ name: "list_orders", sql: LIST_ORDERS_SQL, params: [orgId, null, null, null, null, null, null, 1000] });
+  for (const group of SUMMARY_GROUPS) {
+    queries.push({ name: `get_sales_summary:${group}`, sql: summarySql(group), params: [orgId, null, null, 1000] });
+  }
+  queries.push({ name: "get_sales_summary:total", sql: SUMMARY_TOTAL_SQL, params: [orgId, null, null] });
+  queries.push({ name: "create_order:find_customer", sql: FIND_CUSTOMER_SQL, params: [orgId, "%"] });
+  queries.push({ name: "create_order:find_products", sql: FIND_PRODUCTS_SQL, params: [orgId, ["basmati rice 5kg"]] });
+  queries.push({ name: "create_order:some_products", sql: SOME_PRODUCTS_SQL, params: [orgId] });
+  // Step 8: search by meaning. The vector is any valid one; the point is that the SQL filters by company itself.
+  const vector = toVectorLiteral(testEmbedding("discount returns credit sugar tea"));
+  queries.push({ name: "search_sales_policy", sql: SEARCH_PASSAGES_SQL, params: [orgId, vector, 1000] });
+  queries.push({ name: "find_products", sql: FIND_PRODUCTS_BY_MEANING_SQL, params: [orgId, vector, 1000, "sugar"] });
+  queries.push({ name: "add_policy_document:count", sql: COUNT_DOCUMENTS_SQL, params: [orgId, "none"] });
+  return queries;
+}
+
+const sorted = (rows: unknown[]) => rows.map((r) => JSON.stringify(r)).sort();
+
+/** Returns what is wrong with each query: an empty list means every query filters by company itself. */
+export async function queryProblems(queries: NamedQuery[], orgId: string): Promise<string[]> {
+  const problems: string[] = [];
+  const bypasses = await ownerRaw(async (db) => (await db.query("SELECT rolbypassrls FROM pg_roles WHERE rolname = current_user")).rows[0]!.rolbypassrls);
+  if (!bypasses) return ["the owner role does not bypass row-level security, so this check cannot see what a query does on its own"];
+
+  for (const q of queries) {
+    if (!/org_id\s*=\s*\$1/.test(q.sql)) {
+      problems.push(`${q.name}: the SQL has no "org_id = $1" filter`);
+      continue;
+    }
+    const alone = await ownerRaw((db) => db.query(q.sql, q.params));
+    const guarded = await forTenant({ connectionString: env.HYPERDRIVE.connectionString, orgId }, (db) => db.query(q.sql, q.params));
+    if (JSON.stringify(sorted(alone.rows)) !== JSON.stringify(sorted(guarded.rows))) {
+      problems.push(`${q.name}: without row-level security it returns ${alone.rows.length} row(s), with it ${guarded.rows.length}: the query does not filter by company itself`);
+    }
+  }
+  return problems;
+}
