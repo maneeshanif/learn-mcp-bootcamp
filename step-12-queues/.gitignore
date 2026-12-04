@@ -1,0 +1,5 @@
+wrangler.test.jsonc
+worker-configuration.d.ts.bak
+src/widget-html.ts
+dist/
+src/skills-data.ts
