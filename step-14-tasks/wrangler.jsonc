@@ -1,0 +1,79 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Each step deploys as its own Worker, so earlier steps stay live while they are graded.
+	"name": "learn-mcp-step-14",
+	"main": "src/index.ts",
+	// The day this step was created. Node.js compatibility is on by default
+	// for dates from 2026-08-04, so no nodejs_compat flag is needed.
+	"compatibility_date": "2026-12-03",
+	// Public settings (not secrets). Local dev overrides BETTER_AUTH_URL in .dev.vars.
+	// This is also the OAuth issuer and the base of the MCP resource URL, so it must be
+	// the exact public address of this Worker.
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-14.manees7865.workers.dev",
+		// Below this similarity (0 to 1) a search abstains instead of offering the closest wrong passage.
+		// Tuned with the real model by `npm run eval:retrieval` (see NOTES.md).
+		"SEARCH_THRESHOLD": "0.55"
+	},
+	// Workers AI: embeds questions, new policy documents and descriptions with bge-m3 (1,024 dimensions).
+	// Free daily allowance; see docs/costs-and-cleanup.md. Tests run on a copy of this file without the binding (vitest.config.ts) and embed offline.
+	"ai": { "binding": "AI" },
+	// Sign-in data only (users, sessions, companies, OAuth clients and tokens).
+	// Made with `npx wrangler d1 create learn-mcp-step-14-auth`.
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-14-auth",
+			"database_id": "27ede314-12a3-4f6b-9c39-08471966c920",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Hyperdrive pools the Worker's connections to Neon and keeps them warm. Made with
+	// `npx wrangler hyperdrive create learn-mcp-step-14 --connection-string=<connector URL> --caching-disabled`.
+	// It holds the CONNECTOR role's credentials (stockroom_app, no BYPASSRLS), never the owner's.
+	// Query caching is OFF: a cached answer is keyed by the query text, not by the company set for the
+	// transaction, so a cache could hand one company another's rows (book lesson 19.9).
+	// Local dev reaches the dev branch through an env var, not a value in this file (see scripts/dev.ts).
+	//
+	// Step 7 and 8: one Hyperdrive config per DATABASE. HYPERDRIVE is the shared database (most companies, kept apart
+	// by row-level security). HYPERDRIVE_ACME is the dedicated database of the enterprise company "Acme Distribution"
+	// (`wrangler hyperdrive create learn-mcp-step-14-acme --connection-string=<connector URL of database enterprise_acme> --caching-disabled`).
+	// A new dedicated company means a new binding here and one row in the D1 `tenants` table (see TENANCY.md).
+	"hyperdrive": [
+		{ "binding": "HYPERDRIVE", "id": "0da50682a55f4243b869435eae367db1" },
+		{ "binding": "HYPERDRIVE_ACME", "id": "5b2a53109c6846b58e231c2ed29aa1d7" }
+	],
+	// Per-company settings cache. Keys always start with the company: org:<orgId>:settings (see src/tenant.ts).
+	// Made with `npx wrangler kv namespace create learn-mcp-step-14-settings`.
+	"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "f8020f3368fc472fadb2c75b9fb4b80a" }],
+	// Better Auth imports "zod/v4" while the MCP SDK imports "zod". Both would be bundled as two
+	// separate copies and the Worker would stop at startup with "ZodLazy is not a constructor".
+	// Pointing "zod/v4" at "zod" gives the bundle one copy.
+	"alias": { "zod/v4": "zod" },
+	// Step 11: one UserState Durable Object per signed-in user (draft order and rate limit). Defined and bound in THIS Worker,
+	// so the stateless /mcp handler and its stateful objects deploy together. SQLite-backed (new_sqlite_classes), the recommended storage.
+	"durable_objects": { "bindings": [{ "name": "USER_STATE", "class_name": "UserState" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserState"] }],
+	// Step 12: bulk order imports. The queue names carry the step number, so a later step that copies this config
+	// never takes this step's messages (a queue has one consumer). Made with
+	// `npx wrangler queues create learn-mcp-step-14-order-imports` and `... learn-mcp-step-14-order-imports-dlq`.
+	"queues": {
+		"producers": [{ "binding": "ORDER_IMPORTS", "queue": "learn-mcp-step-14-order-imports" }],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-14-order-imports",
+				// A batch is up to 5 messages (each up to 50 CSV rows), or whatever arrived in 5 seconds.
+				"max_batch_size": 5,
+				"max_batch_timeout": 5,
+				// After 3 retries (growing delays set by the consumer) the message moves to the dead-letter queue.
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-14-order-imports-dlq"
+			},
+			// The dead-letter queue has its OWN consumer, so an import whose messages ran out of retries still finishes.
+			{ "queue": "learn-mcp-step-14-order-imports-dlq", "max_batch_size": 10, "max_batch_timeout": 5 }
+		]
+	},
+	// Step 13: the sales report Workflow, defined and bound in THIS Worker. The name carries the step number so it stays unique.
+	"workflows": [{ "name": "learn-mcp-step-14-sales-report", "binding": "SALES_REPORT", "class_name": "SalesReportWorkflow" }],
+	"observability": { "enabled": true }
+}
