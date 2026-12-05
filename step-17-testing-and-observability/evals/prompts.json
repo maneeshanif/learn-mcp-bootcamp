@@ -1,0 +1,262 @@
+{
+  "about": "30 realistic prompts from a sales manager and staff. expected_args are the arguments that MUST match (extra arguments are fine). expected_widget is checked in the manual pass, not by the script.",
+  "prompts": [
+    {
+      "id": 1,
+      "prompt": "Show me last month's orders for Acme Distribution",
+      "expected_tool": "list_orders",
+      "expected_args": {
+        "customer": "Acme Distribution"
+      },
+      "expected_widget": "orders-table",
+      "read_only": true
+    },
+    {
+      "id": 2,
+      "prompt": "What were our total sales this year?",
+      "expected_tool": "get_sales_summary",
+      "expected_args": {},
+      "expected_widget": "sales-chart",
+      "read_only": true
+    },
+    {
+      "id": 3,
+      "prompt": "Break down sales by product",
+      "expected_tool": "get_sales_summary",
+      "expected_args": {
+        "group_by": "product"
+      },
+      "expected_widget": "sales-chart",
+      "read_only": true
+    },
+    {
+      "id": 4,
+      "prompt": "Which customers bought the most?",
+      "expected_tool": "get_sales_summary",
+      "expected_args": {
+        "group_by": "customer"
+      },
+      "expected_widget": "sales-chart",
+      "read_only": true
+    },
+    {
+      "id": 5,
+      "prompt": "List the 10 biggest orders",
+      "expected_tool": "list_orders",
+      "expected_args": {},
+      "expected_widget": "orders-table",
+      "read_only": true
+    },
+    {
+      "id": 6,
+      "prompt": "Do we have any rice products?",
+      "expected_tool": "find_products",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 7,
+      "prompt": "What is our returns policy?",
+      "expected_tool": "search_sales_policy",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 8,
+      "prompt": "What does the discount policy say about large orders?",
+      "expected_tool": "search_sales_policy",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 9,
+      "prompt": "Record an order for Acme: 5 bags of basmati rice",
+      "expected_tool": "create_order",
+      "expected_args": {},
+      "expected_widget": "order-form",
+      "read_only": false
+    },
+    {
+      "id": 10,
+      "prompt": "Open the order form",
+      "expected_tool": "show_order_form",
+      "expected_args": {},
+      "expected_widget": "order-form",
+      "read_only": false
+    },
+    {
+      "id": 11,
+      "prompt": "Start a draft order for Bolt Traders",
+      "expected_tool": "add_to_draft",
+      "expected_args": {
+        "customer": "Bolt Traders"
+      },
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 12,
+      "prompt": "Add 3 tea boxes to my draft",
+      "expected_tool": "add_to_draft",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 13,
+      "prompt": "What is in my draft order?",
+      "expected_tool": "view_draft",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 14,
+      "prompt": "Submit my draft",
+      "expected_tool": "submit_draft",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 15,
+      "prompt": "Import these orders from a CSV",
+      "expected_tool": "bulk_import_orders",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 16,
+      "prompt": "How is my import going?",
+      "expected_tool": "get_import_status",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 17,
+      "prompt": "Make me a sales report for 2025",
+      "expected_tool": "generate_sales_report",
+      "expected_args": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "expected_widget": "task-status",
+      "read_only": false
+    },
+    {
+      "id": 18,
+      "prompt": "Is my report done yet?",
+      "expected_tool": "get_task",
+      "expected_args": {},
+      "expected_widget": "task-status",
+      "read_only": true
+    },
+    {
+      "id": 19,
+      "prompt": "Stop that report",
+      "expected_tool": "cancel_task",
+      "expected_args": {},
+      "expected_widget": "task-status",
+      "read_only": false
+    },
+    {
+      "id": 20,
+      "prompt": "Who is in our company?",
+      "expected_tool": "list_company_members",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 21,
+      "prompt": "Which companies am I part of?",
+      "expected_tool": "list_my_companies",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 22,
+      "prompt": "Invite maria@example.com to the company as a member",
+      "expected_tool": "invite_member",
+      "expected_args": {
+        "email": "maria@example.com"
+      },
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 23,
+      "prompt": "Remove john@example.com from the company",
+      "expected_tool": "remove_member",
+      "expected_args": {
+        "email": "john@example.com"
+      },
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 24,
+      "prompt": "What are our company settings?",
+      "expected_tool": "get_company_settings",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 25,
+      "prompt": "Tell me what happened recently",
+      "expected_tool": "list_recent_events",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 26,
+      "prompt": "Notify me when a new order is created",
+      "expected_tool": "subscribe_to_events",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 27,
+      "prompt": "Alert us when monthly sales pass 500000",
+      "expected_tool": "set_sales_threshold",
+      "expected_args": {
+        "amount": 500000
+      },
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 28,
+      "prompt": "What did people do in the system today?",
+      "expected_tool": "list_audit_log",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 29,
+      "prompt": "What is the schema of the sales database?",
+      "expected_tool": "describe_schema",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 30,
+      "prompt": "Which month had the best sales?",
+      "expected_tool": "answer_business_question",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    }
+  ]
+}
