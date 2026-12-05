@@ -1,0 +1,18 @@
+{
+  "description": "Twelve questions, six per company: five the policies answer and one they do not. 'expect' is the document and line a correct search must return in its top three, or 'abstain'. The line is the line of the rule in the document (rule N sits on line N + 2).",
+  "minimums": { "foundInTopThree": 10, "abstainedCorrectly": 2 },
+  "questions": [
+    { "company": "standard", "question": "Can I give a 15% discount to a new customer?", "expect": { "document": "discounts", "line": 5 } },
+    { "company": "standard", "question": "What is our returns rule for opened items?", "expect": { "document": "returns", "line": 4 } },
+    { "company": "standard", "question": "How many days of credit do approved customers get?", "expect": { "document": "credit-terms", "line": 4 } },
+    { "company": "standard", "question": "Do new customers pay in advance for their first orders?", "expect": { "document": "credit-terms", "line": 3 } },
+    { "company": "standard", "question": "How long until a customer gets their refund?", "expect": { "document": "returns", "line": 6 } },
+    { "company": "standard", "question": "What is the company's parental leave policy?", "expect": "abstain" },
+    { "company": "acme", "question": "What is the largest discount I can give without approval?", "expect": { "document": "discounts", "line": 3 } },
+    { "company": "acme", "question": "How long do I have to return unopened cartons?", "expect": { "document": "returns", "line": 3 } },
+    { "company": "acme", "question": "How many days of credit do approved distributors get?", "expect": { "document": "credit-terms", "line": 4 } },
+    { "company": "acme", "question": "How fast must I report a problem with dairy?", "expect": { "document": "returns", "line": 5 } },
+    { "company": "acme", "question": "Does a new distributor get a discount on the first order?", "expect": { "document": "discounts", "line": 5 } },
+    { "company": "acme", "question": "Which warehouse ships to Karachi?", "expect": "abstain" }
+  ]
+}
