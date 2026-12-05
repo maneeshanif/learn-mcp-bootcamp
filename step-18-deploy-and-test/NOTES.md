@@ -1,0 +1,58 @@
+**Live server:** https://learn-mcp-step-18.manees7865.workers.dev/mcp
+
+Staging (not used by the clients): https://learn-mcp-step-18-staging.manees7865.workers.dev/mcp
+
+# Step 18 notes
+
+Two deployed environments, each with its own Worker and its own data (see `ENVIRONMENTS.md`): production is the Worker `learn-mcp-step-18`, staging is `learn-mcp-step-18-staging`. Sign-in test account on production: `step18.tester@example.com` (its password is in the git-ignored `.dev.vars.test-account`, not committed). The account is admin of "star 18 company" (shared tier, org id `d69ccd7f-a582-45c0-a969-9c3f57787b61`), seeded with the demo sales data (16 customers, 13 products, 144 orders) on the production Neon branch. Staging has no account or demo data yet.
+
+Resources made for this step (none shared with step 17, and none shared between staging and production):
+- **Production:** D1 `learn-mcp-step-18-auth` (fc77f2a9…), KV namespace `learn-mcp-step-18-settings` (e22d9667…), Queues `learn-mcp-step-18-order-imports`, `-order-imports-dlq`, `-events`, `-events-dlq`, Hyperdrive `learn-mcp-step-18` (bf920ccf…, shared database) and `learn-mcp-step-18-acme` (0f4e79d2…, Acme's dedicated database), the Workflow `learn-mcp-step-18-sales-report`, and Neon branch `step-18` (from `step-17`).
+- **Staging:** D1 `learn-mcp-step-18-staging-auth` (b4411beb…), KV namespace `learn-mcp-step-18-staging-settings` (4942da47…), the same four queues with `-staging-` in the name, Hyperdrive `learn-mcp-step-18-staging` (879dcbb5…) and `-staging-acme` (fb2afb5c…), the Workflow `learn-mcp-step-18-staging-sales-report`, and Neon branch `step-18-staging` (from `step-17`).
+- **Tests:** Neon branch `step-18-test`.
+- All Hyperdrive configs have query caching off. Each environment has its own `BETTER_AUTH_SECRET` and `REQUEST_STATE_KEY` as Wrangler secrets (different values per environment). The auth migrations were applied to both D1 databases and the Neon migrations (up to 0015) to every branch.
+
+Limits I hit (the owner approved every deletion): the Cloudflare account was at 10 D1 databases and 10 Hyperdrive configs, and the Neon project at its 10-branch limit, so the owner approved deleting the D1 databases `learn-mcp-step-08-auth` and `learn-mcp-step-09-auth`, the Hyperdrive pairs `learn-mcp-step-13` and `learn-mcp-step-14` (each with `-acme`), and the Neon branches `step-13-test`, `step-14-test` and `step-15-test`. **The live step 8, 9, 13 and 14 Workers can no longer sign in or reach their database.** (I first miscounted the free slots, which is why the owner was asked twice.) Earlier deletions are in the step 13 to 17 notes.
+
+## What this step adds
+
+- Three environments (dev, staging, production) in one `wrangler.jsonc`, deployed with `npm run deploy:staging` and `npm run deploy:production`; the plain `deploy` script refuses to run.
+- Release documents: `ENVIRONMENTS.md`, `RELEASE.md` (versioning, gradual rollout, rollback), `CHANGELOG.md`, `MANUAL-TEST-PLAN.md`, and the pipeline file `.github/workflows/step-18-release.yml` (staging on merge, production after a reviewer approves).
+- `/mcp` stays stateless (`createMcpHandler`); no `McpAgent`.
+- Fixes brought over from steps 16 and 17: the `cancel_task` output schema, `SET_DELIVERY_SQL` never overwriting a delivered row, the richer tool texts, and the test fixes.
+
+## Client testing (done on the live production deployment)
+
+- **claude.ai (connector "stockroom step 18"):** asked to list my companies, give the 2026 sales summary and list the 3 latest orders. It used only this connector: "star 18 company" (admin, shared tier), the sales and orders widgets, Rs 520,240 from 144 orders and 877 units, best month July (Rs 69,250), weakest May (Rs 27,490), latest order SO-1107 (Rs 3,520) (`claude.png`).
+- **ChatGPT (custom MCP plugin "stock room 18"; the sign-in was done by the owner):** the same three requests; it showed the company, the monthly table (same totals) and the recent orders starting with SO-1107 (`chatgpt.png`). The chart widget did not draw in my browser capture, so the screenshot shows the table and the order card.
+- These were read-only checks. I did not run a write, a confirmation or a task in the clients for this step, and I did not connect either client to staging.
+
+## Test results
+
+- Full `npm test`: **16 files, 215 tests, all passed** (after bringing over the fixes from steps 16 and 17 before the run). `npm run typecheck` passes.
+
+## Not done / not tested
+
+- I did not run the release pipeline (`.github/workflows/step-18-release.yml`): there is no GitHub Environment or secret set up and nothing was pushed to trigger it.
+- I did not do a gradual rollout (`wrangler versions upload` / `versions deploy`) or a rollback; both environments were deployed directly with `wrangler deploy`.
+- I did not run the evals (`npm run evals`; no Claude API key) or the whole `MANUAL-TEST-PLAN.md`.
+- Staging was only checked to answer (HTTP 401 without a token); no account, demo data or client test there.
+- No custom domain was added.
+- I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
+
+## Submission checklist
+
+- [ ] Your fork is synced with the bootcamp repo (not checked)
+- [x] All code for this step is in `step-18-deploy-and-test/`
+- [x] No secrets are committed (`.dev.vars.example` only)
+- [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works
+- [x] Tenant isolation: the cross-tenant suites pass (`test/tenancy/`, `test/security.test.ts`)
+- [ ] Release pipeline run end to end with a manual approval (not done)
+- [ ] Gradual rollout and rollback tried (not done)
+- [x] It works in claude.ai
+- [x] It works in ChatGPT (custom MCP server)
+- [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
+- [x] NOTES.md starts with this step's live `/mcp` URL
+- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
+- [ ] Tagged `step-18-done` and pushed
+- [ ] Submitted once through the form (not done)
