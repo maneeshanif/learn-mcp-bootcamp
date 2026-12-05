@@ -1,0 +1,199 @@
+{
+  "about": "20 prompts for the intent-driven dashboard (step 19). expected_widget is the screen the chosen tool opens; the script checks it from tools/list. A fixed-UI app would need a menu for each of these; here the model picks the tool, and the tool carries the screen.",
+  "prompts": [
+    {
+      "id": 1,
+      "prompt": "Give me a quick snapshot of how sales are going this month",
+      "expected_tool": "show_sales_dashboard",
+      "expected_args": {
+        "period": "this_month"
+      },
+      "expected_widget": "sales-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 2,
+      "prompt": "Show me a dashboard for last month with our top products",
+      "expected_tool": "show_sales_dashboard",
+      "expected_args": {
+        "period": "last_month",
+        "focus": "products"
+      },
+      "expected_widget": "sales-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 3,
+      "prompt": "I want an overview of the last 30 days",
+      "expected_tool": "show_sales_dashboard",
+      "expected_args": {
+        "period": "last_30_days"
+      },
+      "expected_widget": "sales-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 4,
+      "prompt": "Dashboard for this year, ranked by customer",
+      "expected_tool": "show_sales_dashboard",
+      "expected_args": {
+        "period": "this_year",
+        "focus": "customers"
+      },
+      "expected_widget": "sales-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 5,
+      "prompt": "Are sales up compared to the month before?",
+      "expected_tool": "get_sales_kpis",
+      "expected_args": {},
+      "expected_widget": "kpi-cards",
+      "read_only": true
+    },
+    {
+      "id": 6,
+      "prompt": "What is our average order value this year?",
+      "expected_tool": "get_sales_kpis",
+      "expected_args": {
+        "period": "this_year"
+      },
+      "expected_widget": "kpi-cards",
+      "read_only": true
+    },
+    {
+      "id": 7,
+      "prompt": "How many orders did we get in the last 30 days, and is that more than before?",
+      "expected_tool": "get_sales_kpis",
+      "expected_args": {
+        "period": "last_30_days"
+      },
+      "expected_widget": "kpi-cards",
+      "read_only": true
+    },
+    {
+      "id": 8,
+      "prompt": "Headline numbers for last year please",
+      "expected_tool": "get_sales_kpis",
+      "expected_args": {
+        "period": "last_year"
+      },
+      "expected_widget": "kpi-cards",
+      "read_only": true
+    },
+    {
+      "id": 9,
+      "prompt": "Just the revenue and order count for all time",
+      "expected_tool": "get_sales_kpis",
+      "expected_args": {
+        "period": "all_time"
+      },
+      "expected_widget": "kpi-cards",
+      "read_only": true
+    },
+    {
+      "id": 10,
+      "prompt": "Compare revenue by product as a chart",
+      "expected_tool": "get_sales_summary",
+      "expected_args": {
+        "group_by": "product"
+      },
+      "expected_widget": "sales-chart",
+      "read_only": true
+    },
+    {
+      "id": 11,
+      "prompt": "Plot monthly revenue for this year",
+      "expected_tool": "get_sales_summary",
+      "expected_args": {
+        "group_by": "month"
+      },
+      "expected_widget": "sales-chart",
+      "read_only": true
+    },
+    {
+      "id": 12,
+      "prompt": "Which customers bring in the most money? Chart it",
+      "expected_tool": "get_sales_summary",
+      "expected_args": {
+        "group_by": "customer"
+      },
+      "expected_widget": "sales-chart",
+      "read_only": true
+    },
+    {
+      "id": 13,
+      "prompt": "Show me the orders from Acme Distribution",
+      "expected_tool": "list_orders",
+      "expected_args": {
+        "customer": "Acme Distribution"
+      },
+      "expected_widget": "orders-table",
+      "read_only": true
+    },
+    {
+      "id": 14,
+      "prompt": "List the latest 10 orders",
+      "expected_tool": "list_orders",
+      "expected_args": {
+        "limit": 10
+      },
+      "expected_widget": "orders-table",
+      "read_only": true
+    },
+    {
+      "id": 15,
+      "prompt": "Find orders that include widgets",
+      "expected_tool": "list_orders",
+      "expected_args": {
+        "product": "widgets"
+      },
+      "expected_widget": "orders-table",
+      "read_only": true
+    },
+    {
+      "id": 16,
+      "prompt": "I need to enter a new order",
+      "expected_tool": "show_order_form",
+      "expected_args": {},
+      "expected_widget": "order-form",
+      "read_only": false
+    },
+    {
+      "id": 17,
+      "prompt": "Open the order form for Acme Distribution",
+      "expected_tool": "show_order_form",
+      "expected_args": {
+        "customer": "Acme Distribution"
+      },
+      "expected_widget": "order-form",
+      "read_only": false
+    },
+    {
+      "id": 18,
+      "prompt": "Record an order for Acme Distribution: 5 widgets today",
+      "expected_tool": "create_order",
+      "expected_args": {
+        "customer": "Acme Distribution"
+      },
+      "expected_widget": null,
+      "read_only": false
+    },
+    {
+      "id": 19,
+      "prompt": "What is our returns policy?",
+      "expected_tool": "search_sales_policy",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 20,
+      "prompt": "Start a sales report for last quarter that needs approval",
+      "expected_tool": "start_sales_report",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": false
+    }
+  ]
+}
