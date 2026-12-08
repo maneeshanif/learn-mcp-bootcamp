@@ -43,6 +43,14 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - The evals (`npm run evals`) were not run (no Claude API key).
 - I did not submit the server to any directory, and did not run the clients as a second user in another company; cross-company separation is covered by the tests.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** Billing is part of the product: every tool call is counted per company and checked against its plan, and Stripe stays in test mode with a signed webhook.
+- **What was hard and how I got past it:** The usage meter let more than the limit through when 20 calls came at once, because reading, checking and writing were separate steps. Queueing calls to one meter fixed it.
+- **What I will learn next on my own:** How to take real payments in Pakistan, where Stripe is not available, through a local gateway.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -55,6 +63,6 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-20-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-20-done` and pushed
 - [ ] Submitted once through the form (not done)

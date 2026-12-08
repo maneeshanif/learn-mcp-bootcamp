@@ -15,7 +15,8 @@ import { viteSingleFile } from "vite-plugin-singlefile";
  * Run it with `npm run build:widgets`. `npm run deploy`, `npm test` and `npm run typecheck` run it first.
  */
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WIDGETS = { ordersTable: "orders-table", salesChart: "sales-chart", orderForm: "order-form", taskStatus: "task-status", kpiCards: "kpi-cards", salesDashboard: "sales-dashboard", planUsage: "plan-usage" } as const;
+const WIDGETS = { ordersTable: "orders-table", salesChart: "sales-chart", orderForm: "order-form", taskStatus: "task-status", kpiCards: "kpi-cards", salesDashboard: "sales-dashboard", planUsage: "plan-usage",
+  stockTable: "stock-table", reorderForm: "reorder-form", poCard: "po-card", inventoryDashboard: "inventory-dashboard" } as const;
 
 const html: Record<string, string> = {};
 for (const [key, folder] of Object.entries(WIDGETS)) {

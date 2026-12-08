@@ -38,6 +38,14 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - The dashboard's interactive controls (period buttons, customers/products toggle) were not exercised in the clients.
 - I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** Generative UI means the model chooses the screen from the user's intent, so tool descriptions decide which dashboard appears, and every screen's facts must also be in the text.
+- **What was hard and how I got past it:** Two tests failed because of my own test mistakes (period names treated as tool names, a missing line number), and a network drop failed a whole run. Re-running and reading the failures closely sorted them out.
+- **What I will learn next on my own:** How to measure whether the model picks the right screen, with an eval set per intent.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -49,6 +57,6 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-19-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-19-done` and pushed
 - [ ] Submitted once through the form (not done)

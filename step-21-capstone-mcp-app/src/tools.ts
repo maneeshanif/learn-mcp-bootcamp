@@ -300,7 +300,7 @@ export function registerTools(
   // Step 19: the dashboard tools (KPI cards and the one-screen dashboard).
   registerDashboardTools(server, tenant, identity, { toolError, safely });
   // Step 21: Stockroom Inventory core tools (stock, suppliers, purchase orders).
-  registerInventoryTools(server, tenant, identity, { toolError, safely });
+  registerInventoryTools(server, tenant, identity, { toolError, safely }, limiter);
 
   server.registerTool(
     "list_company_members",

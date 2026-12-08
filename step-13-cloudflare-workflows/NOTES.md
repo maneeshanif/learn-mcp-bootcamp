@@ -41,6 +41,14 @@ Limits I hit (the owner approved each step): the Neon Free plan allows 10 branch
 - This step has no `scripts/check-architecture.sh` (the README only asks for it from step 17).
 - The test account, the Hyperdrive deletions and the new Neon project were done with the owner's approval.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** A Workflow fits one job with ordered steps, waits and retries, and the model only needs a status it can check, not to stay connected while the job runs.
+- **What was hard and how I got past it:** Four test files failed the first time, all because of my tests (fixed table lists and Workflow run ids that clashed between files), not the server. Separating test mistakes from real bugs was the main lesson.
+- **What I will learn next on my own:** How Workflows handle long waits for events, such as an approval that arrives days later.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -53,6 +61,6 @@ Limits I hit (the owner approved each step): the Neon Free plan allows 10 branch
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`, showing a report started, checked until it finished, and approved
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-13-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-13-done` and pushed
 - [ ] Submitted once through the form (not done)

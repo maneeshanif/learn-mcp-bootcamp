@@ -19,6 +19,7 @@
     "db:migrate": "tsx --env-file=.dev.vars scripts/migrate.ts",
     "db:migrate:all": "tsx --env-file=.dev.vars scripts/migrate-all.ts",
     "db:seed": "tsx --env-file=.dev.vars scripts/seed-company.ts",
+    "db:seed:pharmacy": "tsx --env-file=.dev.vars scripts/seed-pharmacy.ts",
     "auth:generate": "tsx scripts/generate-schema.ts",
     "auth:migrate:local": "wrangler d1 migrations apply AUTH_DB --local",
     "auth:migrate:remote": "wrangler d1 migrations apply AUTH_DB --remote",
@@ -31,6 +32,7 @@
     "pretest": "npm run build:skills && npm run build:widgets",
     "evals": "tsx --env-file=.dev.vars scripts/evals.ts",
     "evals:dashboard": "tsx --env-file=.dev.vars scripts/evals.ts --prompts evals/dashboard-prompts.json",
+    "evals:inventory": "tsx --env-file=.dev.vars scripts/evals.ts --prompts evals/inventory-prompts.json",
     "check:architecture": "bash scripts/check-architecture.sh"
   },
   "dependencies": {

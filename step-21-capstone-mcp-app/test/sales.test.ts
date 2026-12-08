@@ -20,7 +20,7 @@ describe("the schema the migrations build", () => {
     const result = await callTool(alice.token, "describe_schema", { schema: "public" });
     expect(result.isError).toBeFalsy();
     const tables = result.structuredContent!.tables as { table: string; columns: { name: string }[]; constraints: string[] }[];
-    expect(tables.map((t) => t.table).sort()).toEqual(["audit_log", "billing_accounts", "billing_checkouts", "billing_events", "categories", "company_settings", "customers", "event_deliveries", "event_settings", "events", "import_rows", "imports", "order_items", "orders", "policy_documents", "policy_passages", "products", "purchase_order_lines", "purchase_orders", "reports", "stock_levels", "suppliers"]);
+    expect(tables.map((t) => t.table).sort()).toEqual(["audit_log", "billing_accounts", "billing_checkouts", "billing_events", "categories", "company_settings", "customers", "event_deliveries", "event_settings", "events", "import_rows", "imports", "order_items", "orders", "policy_documents", "policy_passages", "products", "purchase_order_lines", "purchase_orders", "reports", "stock_batches", "stock_levels", "suppliers"]);
     for (const t of tables) {
       expect(t.columns.map((c) => c.name)).toContain("org_id");
       expect(t.constraints.find((c) => c.startsWith("PRIMARY KEY"))).toContain("org_id");

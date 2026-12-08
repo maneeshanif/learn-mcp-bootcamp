@@ -210,3 +210,11 @@ input:disabled, select:disabled { opacity: 0.6; cursor: wait; }
 .meter-fill { height: 100%; border-radius: 999px; background: var(--w-accent); transition: width 500ms var(--w-ease); }
 .meter-fill.high { background: #b7791f; }
 .meter-fill.full { background: var(--w-danger); }
+
+/* Stockroom Inventory (step 21) */
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--w-border); color: var(--w-muted); }
+.pill.low { color: var(--w-danger); border-color: color-mix(in srgb, var(--w-danger) 40%, transparent); background: color-mix(in srgb, var(--w-danger) 8%, transparent); }
+.pill.ok { color: var(--w-ok); border-color: color-mix(in srgb, var(--w-ok) 40%, transparent); background: color-mix(in srgb, var(--w-ok) 8%, transparent); }
+.search { max-width: 240px; }
+.reorder-line { display: grid; grid-template-columns: minmax(0, 1fr) 90px 92px 110px; gap: 10px; align-items: center; margin-bottom: 8px; }
+.reorder-line .amount { text-align: right; font-weight: 600; }

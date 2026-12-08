@@ -39,6 +39,14 @@ Limits I hit (the owner approved each deletion): the Neon Free plan allows 10 br
 - This step has no `scripts/check-architecture.sh` (the README only asks for it from step 17).
 - The test account, the Cloudflare resource deletions and the Neon branch deletions were done with the owner's approval.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** A queue lets a tool answer at once with an import id while the rows are saved in the background, and because delivery is at least once, every write in the consumer has to be safe to run twice.
+- **What was hard and how I got past it:** The free plans ran out: 10 Neon branches and 10 Hyperdrive configs. I had to decide which old resources to delete and accept that some earlier steps would stop working.
+- **What I will learn next on my own:** How to size batches and retries for much larger imports, and how to watch the dead-letter queue in production.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -51,6 +59,6 @@ Limits I hit (the owner approved each deletion): the Neon Free plan allows 10 br
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`, showing a bulk import and its status with failed rows
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-12-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-12-done` and pushed
 - [ ] Submitted once through the form (not done)

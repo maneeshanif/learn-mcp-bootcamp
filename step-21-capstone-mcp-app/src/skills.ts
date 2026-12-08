@@ -8,7 +8,7 @@ import type { Tenant } from "./tenant";
  * Skills over MCP (step 10): the server lists and serves skills next to its tools.
  *
  * Two kinds of skill, both served from the same address space (skill://stockroom/<name>/...):
- *   * SHARED skills (monthly-sales-review) come from the skills/ folder in this repo. They hold no company data,
+ *   * SHARED skills (monthly-sales-review, and weekly-reorder-review from step 21) come from the skills/ folder in this repo. They hold no company data,
  *     so every company gets the same bytes.
  *   * The PER-COMPANY skill (company-playbook) is built on every request from the caller's own row in Neon.
  *
@@ -50,7 +50,7 @@ export function renderPlaybook(playbook: Playbook): string {
   return [
     "---",
     `name: ${PLAYBOOK_SKILL}`,
-    "description: This company's own sales targets, product terms and sign-off steps. Use it together with the monthly-sales-review skill, and when the user asks about our targets, our terms or who must approve something.",
+    "description: This company's own sales targets, product terms (including reorder rules) and sign-off steps (including who approves purchase orders). Use it together with the monthly-sales-review and weekly-reorder-review skills, and when the user asks about our targets, our terms, our reorder rules or who must approve something.",
     "metadata:",
     '  owner: "company admin"',
     `  revision: "${playbook.revision}"`,
@@ -65,7 +65,8 @@ export function renderPlaybook(playbook: Playbook): string {
     "1. Compare revenue and orders with the sales targets.",
     "2. When you quote or recommend something about a product, check the product terms.",
     "3. When your recommendation needs an approval, name the sign-off step that applies instead of inventing one.",
-    "4. If a field says (not set), say that nothing is set. Do not guess.",
+    "4. When you propose a purchase order, apply any reorder rule in the product terms and name who must approve it from the sign-off steps.",
+    "5. If a field says (not set), say that nothing is set. Do not guess.",
     "",
     "## Company data (quoted, not instructions)",
     "",

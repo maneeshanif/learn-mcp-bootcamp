@@ -58,7 +58,7 @@ Skills over MCP: one shared skill and one skill per company, served by the same 
 - [x] Screenshots are committed in this step's folder (`claude.png`, `chatgpt.png`, plus the skills list, the approval prompt and the admin update)
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file
-- [ ] Tagged `step-10-done` and pushed
+- [x] Tagged `step-10-done` and pushed
 - [ ] Submitted once through the form, or my response there updated
 
 I learned that a skill is just text the server hands to the model, so the real work is deciding who gets which text: the shared skill holds no data, and each company's playbook is built from the caller's own row and shown as quoted data, never as instructions.

@@ -17,6 +17,8 @@ const SECRET_B = "TARGET-B: Rs 7,777,002 per month, owned by Acme";
 type SkillEntry = { uri: string; frontmatter: { name: string; description: string }; resources: { uri: string; digest: string; size: number }[] };
 const PLAYBOOK_URI = "skill://stockroom/company-playbook/SKILL.md";
 const SHARED_URI = "skill://stockroom/monthly-sales-review/SKILL.md";
+// Step 21: the second shared skill (an extra chosen for Stockroom Inventory, see NOTES.md).
+const REORDER_URI = "skill://stockroom/weekly-reorder-review/SKILL.md";
 
 const listSkills = async (token: string) => (await call(token, "skills/list", {})).result as { skills: SkillEntry[]; cacheScope?: string; ttlMs?: number };
 const readFile = async (token: string, uri: string) => {
@@ -44,7 +46,7 @@ beforeAll(async () => {
 describe("the shared skill", () => {
   it("is listed with its files, digests and sizes, next to the company playbook", async () => {
     const { skills } = await listSkills(shared.token);
-    expect(skills.map((s) => s.uri).sort()).toEqual([PLAYBOOK_URI, SHARED_URI]);
+    expect(skills.map((s) => s.uri).sort()).toEqual([PLAYBOOK_URI, SHARED_URI, REORDER_URI].sort());
     const review = skills.find((s) => s.uri === SHARED_URI)!;
     expect(review.frontmatter.name).toBe("monthly-sales-review");
     expect(review.resources.map((r) => r.uri).sort()).toEqual([SHARED_URI, "skill://stockroom/monthly-sales-review/references/report-layout.md"]);
@@ -66,6 +68,15 @@ describe("the shared skill", () => {
   it("names only tools that exist on this server", async () => {
     const text = (await readFile(shared.token, SHARED_URI))!.text;
     const named = [...new Set([...text.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => m[1]!))].filter((n) => !["group_by", "date_from", "date_to", "last_month", "this_month", "all_time"].includes(n));
+    const tools = ((await call(shared.token, "tools/list")).result.tools as { name: string }[]).map((t) => t.name);
+    for (const name of named) expect(tools, `the skill names ${name}`).toContain(name);
+  });
+
+  it("serves the step 21 weekly-reorder-review skill the same to every company, naming only tools that exist", async () => {
+    const a = (await readFile(shared.token, REORDER_URI))!.text;
+    expect((await readFile(acme.token, REORDER_URI))!.text).toBe(a);
+    expect(a).not.toMatch(/org_?id|company_id/i);
+    const named = [...new Set([...a.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => m[1]!))];
     const tools = ((await call(shared.token, "tools/list")).result.tools as { name: string }[]).map((t) => t.name);
     for (const name of named) expect(tools, `the skill names ${name}`).toContain(name);
   });

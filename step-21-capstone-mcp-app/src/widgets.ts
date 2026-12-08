@@ -17,6 +17,11 @@ export const WIDGETS = {
   salesDashboard: { uri: "ui://stockroom/sales-dashboard-v1.html", name: "Sales dashboard", html: WIDGET_HTML.salesDashboard, about: "KPI cards, a monthly trend, a top-5 ranking and the latest orders on one screen." },
   planUsage: { uri: "ui://stockroom/plan-usage-v1.html", name: "Plan and usage", html: WIDGET_HTML.planUsage, about: "The company plan and this month's usage. It shows no checkout or card form." },
   taskStatus: { uri: "ui://stockroom/task-status-v1.html", name: "Task status", html: WIDGET_HTML.taskStatus, about: "Progress, the question a task asks, and the finished sales report." },
+  // Step 21, Stockroom Inventory's four screens.
+  stockTable: { uri: "ui://stockroom/stock-table-v1.html", name: "Stock table", html: WIDGET_HTML.stockTable, about: "Products with units on hand and reorder point, low items flagged, with a low-only filter and a name search." },
+  reorderForm: { uri: "ui://stockroom/reorder-form-v1.html", name: "Reorder form", html: WIDGET_HTML.reorderForm, about: "Low items grouped by supplier with suggested quantities; a manager places one purchase order per supplier from it." },
+  poCard: { uri: "ui://stockroom/po-card-v1.html", name: "Purchase-order card", html: WIDGET_HTML.poCard, about: "One purchase order with its lines, total and status, and a button to mark it received." },
+  inventoryDashboard: { uri: "ui://stockroom/inventory-dashboard-v1.html", name: "Inventory dashboard", html: WIDGET_HTML.inventoryDashboard, about: "Inventory KPIs, the items most below their reorder point and the latest purchase orders on one screen." },
 } as const;
 
 /**

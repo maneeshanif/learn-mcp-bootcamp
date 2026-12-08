@@ -1,0 +1,108 @@
+# Release pipeline for step 18 (and the steps that copy it).
+#   every push / PR : typecheck, architecture check, tests (no deploy)
+#   merge to main   : deploy to STAGING, run migrations there, then run the eval script against staging
+#   then            : the "production" job waits for a MANUAL APPROVAL (a GitHub Environment named "production" with required reviewers),
+#                     and only runs when the eval gate passed.
+# Repository secrets (Settings > Secrets and variables > Actions), never in a file:
+#   BETTER_AUTH_SECRET, OWNER_TEST_URL, CONNECTOR_PASSWORD     for the test job (test branch only)
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID               a token scoped to Workers, D1, KV, Queues, Hyperdrive (no account-wide admin)
+#   OWNER_STAGING_URL, OWNER_PRODUCTION_URL                   migrations only
+#   ANTHROPIC_API_KEY, STAGING_MCP_TOKEN                      the eval gate (a TEST person in a TEST company)
+# Put the production-only secrets in the "production" Environment so only the approved job can read them.
+name: step-18-release
+on:
+  push:
+    branches: [main]
+    paths: ["step-18-deploy-and-test/**", ".github/workflows/step-18-release.yml"]
+  pull_request:
+    paths: ["step-18-deploy-and-test/**"]
+concurrency:
+  group: step-18-release-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: step-18-deploy-and-test
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm ci
+      - run: bash scripts/check-architecture.sh
+      - name: Test environment
+        run: |
+          printf 'BETTER_AUTH_SECRET=%s\nBETTER_AUTH_URL=http://localhost:8787\nREQUEST_STATE_KEY=%s\nOWNER_TEST_URL=%s\nCONNECTOR_PASSWORD=%s\n' \
+            "${{ secrets.BETTER_AUTH_SECRET }}" "ci-only-request-state-key-0123456789abcdef" "${{ secrets.OWNER_TEST_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
+      - run: npm run typecheck
+      - run: npm test
+
+  staging:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: staging
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm ci
+      - name: Migrate staging (Neon, then D1) BEFORE the new code
+        run: |
+          printf 'OWNER_STAGING_URL=%s\nCONNECTOR_PASSWORD=%s\n' "${{ secrets.OWNER_STAGING_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
+          npm run db:migrate:staging
+          npm run auth:migrate:staging
+          rm -f .dev.vars
+      - name: Deploy to staging
+        run: npm run deploy:staging
+      - name: Eval gate against staging
+        run: |
+          printf 'ANTHROPIC_API_KEY=%s\nSTAGING_MCP_URL=%s\nSTAGING_MCP_TOKEN=%s\n' \
+            "${{ secrets.ANTHROPIC_API_KEY }}" "${{ vars.STAGING_MCP_URL }}" "${{ secrets.STAGING_MCP_TOKEN }}" > .dev.vars
+          npx tsx --env-file=.dev.vars scripts/evals.ts --gate
+          rm -f .dev.vars
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: step-18-deploy-and-test/evals/results-*.md
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Required reviewers on this Environment are the manual approval. Nothing below runs until a person approves.
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: step-18-deploy-and-test/package-lock.json
+      - run: npm ci
+      - name: Migrate production BEFORE the new code (migrations are additive; see RELEASE.md)
+        run: |
+          printf 'OWNER_PRODUCTION_URL=%s\nCONNECTOR_PASSWORD=%s\n' "${{ secrets.OWNER_PRODUCTION_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
+          npm run db:migrate:production
+          npm run auth:migrate:production
+          rm -f .dev.vars
+      - name: Upload the new version (no traffic yet)
+        run: npm run versions:upload:production
+      - name: Deploy (see RELEASE.md for the gradual rollout steps)
+        run: npm run deploy:production

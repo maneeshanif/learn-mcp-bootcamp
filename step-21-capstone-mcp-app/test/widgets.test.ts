@@ -40,12 +40,12 @@ describe("the screens as ui:// resources", () => {
   it("lists the screens with the MCP Apps mime type", async () => {
     const resources = (await call(standard.token, "resources/list")).result.resources as { uri: string; mimeType?: string }[];
     const screens = resources.filter((r) => r.uri.startsWith("ui://"));
-    expect(screens.map((r) => r.uri).sort()).toEqual(["ui://stockroom/kpi-cards-v1.html", "ui://stockroom/order-form-v2.html", "ui://stockroom/orders-table-v2.html", "ui://stockroom/plan-usage-v1.html", "ui://stockroom/sales-chart-v2.html", "ui://stockroom/sales-dashboard-v1.html", "ui://stockroom/task-status-v1.html"]);
+    expect(screens.map((r) => r.uri).sort()).toEqual(["ui://stockroom/inventory-dashboard-v1.html", "ui://stockroom/kpi-cards-v1.html", "ui://stockroom/order-form-v2.html", "ui://stockroom/orders-table-v2.html", "ui://stockroom/plan-usage-v1.html", "ui://stockroom/po-card-v1.html", "ui://stockroom/reorder-form-v1.html", "ui://stockroom/sales-chart-v2.html", "ui://stockroom/sales-dashboard-v1.html", "ui://stockroom/stock-table-v1.html", "ui://stockroom/task-status-v1.html"]);
     for (const screen of screens) expect(screen.mimeType).toBe("text/html;profile=mcp-app");
   });
 
   it("serves self-contained pages: the React app is inlined, nothing is loaded from outside, and they stay small", async () => {
-    for (const uri of ["ui://stockroom/orders-table-v2.html", "ui://stockroom/sales-chart-v2.html", "ui://stockroom/order-form-v2.html", "ui://stockroom/kpi-cards-v1.html", "ui://stockroom/sales-dashboard-v1.html", "ui://stockroom/task-status-v1.html", "ui://stockroom/plan-usage-v1.html"]) {
+    for (const uri of ["ui://stockroom/orders-table-v2.html", "ui://stockroom/sales-chart-v2.html", "ui://stockroom/order-form-v2.html", "ui://stockroom/kpi-cards-v1.html", "ui://stockroom/sales-dashboard-v1.html", "ui://stockroom/task-status-v1.html", "ui://stockroom/plan-usage-v1.html", "ui://stockroom/stock-table-v1.html", "ui://stockroom/reorder-form-v1.html", "ui://stockroom/po-card-v1.html", "ui://stockroom/inventory-dashboard-v1.html"]) {
       const read = (await call(standard.token, "resources/read", { uri })).result.contents[0] as { mimeType: string; text: string };
       expect(read.mimeType).toBe("text/html;profile=mcp-app");
       expect(read.text).toContain('<div id="root">');
@@ -77,6 +77,18 @@ describe("which tool shows which screen", () => {
     expect(byName.get("list_orders")!._meta!.ui!.resourceUri).toBe("ui://stockroom/orders-table-v2.html");
     expect(byName.get("get_sales_summary")!._meta!.ui!.resourceUri).toBe("ui://stockroom/sales-chart-v2.html");
     expect(byName.get("show_order_form")!._meta!.ui!.resourceUri).toBe("ui://stockroom/order-form-v2.html");
+  });
+
+  it("links the step 21 inventory tools to their four screens, and leaves the plain list tools without one", async () => {
+    const byName = new Map((await toolsOf(standard.token)).map((t) => [t.name, t]));
+    expect(byName.get("list_stock")!._meta!.ui!.resourceUri).toBe("ui://stockroom/stock-table-v1.html");
+    expect(byName.get("show_inventory_dashboard")!._meta!.ui!.resourceUri).toBe("ui://stockroom/inventory-dashboard-v1.html");
+    expect(byName.get("show_reorder_form")!._meta!.ui!.resourceUri).toBe("ui://stockroom/reorder-form-v1.html");
+    for (const name of ["get_purchase_order", "create_purchase_order", "receive_purchase_order"]) {
+      expect(byName.get(name)!._meta!.ui!.resourceUri).toBe("ui://stockroom/po-card-v1.html");
+    }
+    expect(byName.get("get_inventory_kpis")!._meta?.ui).toBeUndefined();
+    expect(byName.get("list_suppliers")!._meta?.ui).toBeUndefined();
   });
 
   it("hides the form's helper tool from the model (app-only) and keeps create_order visible so the form can call it", async () => {

@@ -1,0 +1,258 @@
+{
+  "about": "25 prompts from a medical-store helper (staff) and its owner (manager) for Stockroom Inventory (step 21). Product and distributor names match the sample medical store loaded by `npm run db:seed:pharmacy` (scripts/seed-pharmacy-lib.ts), so the read-only run returns real rows. Prompts 5, 7 and 20 test the pharmacy's expiry check (list_expiring_stock, text only, so expected_widget is null); prompt 18 is a delivery with a batch number and expiry date. expected_widget is the screen the chosen tool opens (from tools/list). Prompt 23 is the weekly-reorder-review skill's first step. Run: npm run evals:inventory. Then try at least the prompts marked read_only false by hand in claude.ai and ChatGPT and write the results in NOTES.md.",
+  "prompts": [
+    {
+      "id": 1,
+      "who": "staff",
+      "prompt": "What is running low in the store today?",
+      "expected_tool": "list_stock",
+      "expected_args": {
+        "low_only": true
+      },
+      "expected_widget": "stock-table",
+      "read_only": true
+    },
+    {
+      "id": 2,
+      "who": "staff",
+      "prompt": "How much paracetamol 500 do we have left?",
+      "expected_tool": "list_stock",
+      "expected_args": {
+        "name": "Paracetamol 500mg"
+      },
+      "expected_widget": "stock-table",
+      "read_only": true
+    },
+    {
+      "id": 3,
+      "who": "staff",
+      "prompt": "Show me the full stock list",
+      "expected_tool": "list_stock",
+      "expected_args": {},
+      "expected_widget": "stock-table",
+      "read_only": true
+    },
+    {
+      "id": 4,
+      "who": "staff",
+      "prompt": "Is the ORS stock OK or do we need more?",
+      "expected_tool": "list_stock",
+      "expected_args": {
+        "name": "ORS"
+      },
+      "expected_widget": "stock-table",
+      "read_only": true
+    },
+    {
+      "id": 5,
+      "who": "staff",
+      "prompt": "Which medicines expire this month? Include anything already expired",
+      "expected_tool": "list_expiring_stock",
+      "expected_args": {
+        "within_days": 30
+      },
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 6,
+      "who": "manager",
+      "prompt": "Give me a quick overview of the stockroom this morning",
+      "expected_tool": "show_inventory_dashboard",
+      "expected_args": {},
+      "expected_widget": "inventory-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 7,
+      "who": "manager",
+      "prompt": "What near-expiry stock should go back to the distributor in the next 3 months?",
+      "expected_tool": "list_expiring_stock",
+      "expected_args": {
+        "within_days": 90
+      },
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 8,
+      "who": "manager",
+      "prompt": "How is our stock looking overall? Low items and pending orders on one screen",
+      "expected_tool": "show_inventory_dashboard",
+      "expected_args": {},
+      "expected_widget": "inventory-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 9,
+      "who": "manager",
+      "prompt": "Just the numbers: how many products, how many low, how many open purchase orders?",
+      "expected_tool": "get_inventory_kpis",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 10,
+      "who": "manager",
+      "prompt": "Reorder the low items",
+      "expected_tool": "show_reorder_form",
+      "expected_args": {},
+      "expected_widget": "reorder-form",
+      "read_only": true
+    },
+    {
+      "id": 11,
+      "who": "manager",
+      "prompt": "Prepare a restock order for everything that is low from Indus Pharma Supply",
+      "expected_tool": "show_reorder_form",
+      "expected_args": {
+        "supplier": "Indus Pharma Supply"
+      },
+      "expected_widget": "reorder-form",
+      "read_only": true
+    },
+    {
+      "id": 12,
+      "who": "staff",
+      "prompt": "Can you get the reorder sheet ready so the manager can approve it?",
+      "expected_tool": "show_reorder_form",
+      "expected_args": {},
+      "expected_widget": "reorder-form",
+      "read_only": true
+    },
+    {
+      "id": 13,
+      "who": "manager",
+      "prompt": "Order 60 strips of Omeprazole 20mg from Indus Pharma Supply",
+      "expected_tool": "create_purchase_order",
+      "expected_args": {
+        "supplier": "Indus Pharma Supply"
+      },
+      "expected_widget": "po-card",
+      "read_only": false
+    },
+    {
+      "id": 14,
+      "who": "manager",
+      "prompt": "Place a purchase order with Clifton Health Wholesale for 12 insulin vials and 10 boxes of glucose strips",
+      "expected_tool": "create_purchase_order",
+      "expected_args": {
+        "supplier": "Clifton Health Wholesale"
+      },
+      "expected_widget": "po-card",
+      "read_only": false
+    },
+    {
+      "id": 15,
+      "who": "staff",
+      "prompt": "Show me purchase order PO-20261205-157B73",
+      "expected_tool": "get_purchase_order",
+      "expected_args": {
+        "po_ref": "PO-20261205-157B73"
+      },
+      "expected_widget": "po-card",
+      "read_only": true
+    },
+    {
+      "id": 16,
+      "who": "staff",
+      "prompt": "What exactly did we order on PO-20261204-AB12CD?",
+      "expected_tool": "get_purchase_order",
+      "expected_args": {
+        "po_ref": "PO-20261204-AB12CD"
+      },
+      "expected_widget": "po-card",
+      "read_only": true
+    },
+    {
+      "id": 17,
+      "who": "staff",
+      "prompt": "The delivery for PO-20261205-157B73 just arrived, please add it to stock",
+      "expected_tool": "receive_purchase_order",
+      "expected_args": {
+        "po_ref": "PO-20261205-157B73"
+      },
+      "expected_widget": "po-card",
+      "read_only": false
+    },
+    {
+      "id": 18,
+      "who": "staff",
+      "prompt": "Delivery for PO-20261204-AB12CD is here. Omeprazole batch OMP-2512, expiry 01/2028. Add it to stock",
+      "expected_tool": "receive_purchase_order",
+      "expected_args": {
+        "po_ref": "PO-20261204-AB12CD"
+      },
+      "expected_widget": "po-card",
+      "read_only": false
+    },
+    {
+      "id": 19,
+      "who": "manager",
+      "prompt": "Which purchase orders are still waiting for delivery?",
+      "expected_tool": "list_purchase_orders",
+      "expected_args": {
+        "status": "open"
+      },
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 20,
+      "who": "staff",
+      "prompt": "Is anything on the shelf already expired? I need to take it off before we open",
+      "expected_tool": "list_expiring_stock",
+      "expected_args": {
+        "include_expired": true
+      },
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 21,
+      "who": "manager",
+      "prompt": "Who are our suppliers and how long do they take to deliver?",
+      "expected_tool": "list_suppliers",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 22,
+      "who": "manager",
+      "prompt": "What are the payment terms with our distributors?",
+      "expected_tool": "list_suppliers",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 23,
+      "who": "manager",
+      "prompt": "Do our weekly reorder review",
+      "expected_tool": "show_inventory_dashboard",
+      "expected_args": {},
+      "expected_widget": "inventory-dashboard",
+      "read_only": true
+    },
+    {
+      "id": 24,
+      "who": "manager",
+      "prompt": "What are our reorder rules and who has to approve a purchase order?",
+      "expected_tool": "get_company_playbook",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    },
+    {
+      "id": 25,
+      "who": "manager",
+      "prompt": "Which store am I signed in to and what is my role?",
+      "expected_tool": "list_my_companies",
+      "expected_args": {},
+      "expected_widget": null,
+      "read_only": true
+    }
+  ]
+}

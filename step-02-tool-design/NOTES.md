@@ -63,3 +63,11 @@ The KV namespace id in `wrangler.jsonc` is not a secret. It only names the names
 - Anyone with the URL can read, create and delete notes until auth arrives in step 04.
 - Version pins and test setup are the same as step 01.
 - A delete confirmation step (elicitation) is left for step 16, as planned.
+
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** Tool names, descriptions and schemas are prompts for the model, so a clear schema with limits and good errors matters as much as the code behind it.
+- **What was hard and how I got past it:** Deciding what a tool should return: rows only in structured content were invisible to some clients, so I put the key facts in the text too.
+- **What I will learn next on my own:** How real clients choose between similar tools, by testing the same prompt in Claude and ChatGPT.

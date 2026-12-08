@@ -62,7 +62,7 @@ Link: _to be added after I record it_
 - [x] Screenshots are committed in this step's folder (`claude.png`, `chatgpt.png`, plus abstention and product shots), showing a cited policy answer and an abstention in Claude and ChatGPT
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file
-- [ ] Tagged `step-08-done` and pushed
+- [x] Tagged `step-08-done` and pushed
 - [ ] Submitted once through the form, or my response there updated
 
 ## Reflection

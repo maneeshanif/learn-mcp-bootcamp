@@ -36,6 +36,14 @@ Limits I hit (the owner approved each deletion): the Cloudflare account was at 1
 - I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
 - This step has no `scripts/check-architecture.sh` (the README only asks for it from step 17).
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** MCP Tasks give long work a standard face: the tool returns a task handle at once, and the client asks for the status and the result later, with the step 13 Workflow doing the real work.
+- **What was hard and how I got past it:** Cancel failed when the Workflow run was already gone, and some tests clashed on fixed run ids. Random ids and handling the missing run fixed both.
+- **What I will learn next on my own:** How client support for Tasks grows in Claude and ChatGPT, and how to show progress to the user while a task runs.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -48,6 +56,6 @@ Limits I hit (the owner approved each deletion): the Cloudflare account was at 1
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-14-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-14-done` and pushed
 - [ ] Submitted once through the form (not done)

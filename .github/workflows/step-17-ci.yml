@@ -1,0 +1,35 @@
+# CI for step 17 (and the steps that copy it): on every push, typecheck, run the tests and run the architecture check.
+# It needs three repository secrets (Settings > Secrets and variables > Actions): OWNER_TEST_URL (the OWNER connection string of the
+# step's Neon TEST branch), CONNECTOR_PASSWORD, and BETTER_AUTH_SECRET (any long random string; it is test-only here).
+# It never deploys and never touches the live branch.
+name: step-17
+on:
+  push:
+    paths: ["step-17-testing-and-observability/**", ".github/workflows/step-17-ci.yml"]
+  pull_request:
+    paths: ["step-17-testing-and-observability/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: step-17-testing-and-observability
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: step-17-testing-and-observability/package-lock.json
+      - run: npm ci
+      - name: Architecture check
+        run: bash scripts/check-architecture.sh
+      - name: Test environment
+        run: |
+          printf 'BETTER_AUTH_SECRET=%s\nBETTER_AUTH_URL=http://localhost:8787\nREQUEST_STATE_KEY=%s\nOWNER_TEST_URL=%s\nCONNECTOR_PASSWORD=%s\n' \
+            "${{ secrets.BETTER_AUTH_SECRET }}" "ci-only-request-state-key-0123456789abcdef" "${{ secrets.OWNER_TEST_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests
+        run: npm test

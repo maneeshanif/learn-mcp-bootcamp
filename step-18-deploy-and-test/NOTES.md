@@ -40,6 +40,14 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - No custom domain was added.
 - I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** Staging and production must be separate Workers with separate data, and a release needs a checklist and a rollback plan before it needs speed.
+- **What was hard and how I got past it:** The account limits again: 10 D1 databases and 10 Hyperdrive configs. Deleting old resources broke earlier steps' live servers, so I learned to plan resources across the whole project.
+- **What I will learn next on my own:** Gradual rollouts with Worker versions, and running the release pipeline with a manual approval end to end.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -53,6 +61,6 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-18-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-18-done` and pushed
 - [ ] Submitted once through the form (not done)

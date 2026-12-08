@@ -32,6 +32,14 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 - Writes, confirmations and tasks were not exercised in the clients here (they were in steps 13 to 16).
 - I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** When coding agents write most of the code, I govern its shape with architecture rules that a script checks in CI, plus tests in the Workers runtime, evals and traces.
+- **What was hard and how I got past it:** 9 tests failed at first, all from problems found in step 16 that were not yet copied over. Porting the fixes in a separate change made every test pass.
+- **What I will learn next on my own:** How to run evals regularly in CI without spending too much, and how to read traces to find slow tool calls.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -45,6 +53,6 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-17-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-17-done` and pushed
 - [ ] Submitted once through the form (not done)

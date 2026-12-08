@@ -8,8 +8,8 @@
 
 | Asset | Why it matters |
 | --- | --- |
-| Each company's business data (orders, customers, products, policies, events, reports) | A leak between companies is the worst failure of this server. |
-| The right to act (create or import orders, remove members, cancel work, set thresholds and webhooks) | A wrong write costs a client money and trust. |
+| Each company's business data (orders, customers, products, policies, events, reports, and from step 21 suppliers, stock levels and purchase orders) | A leak between companies is the worst failure of this server. |
+| The right to act (create or import orders, place and receive purchase orders, remove members, cancel work, set thresholds and webhooks) | A wrong write costs a client money and trust. |
 | Sign-in tokens and the sealing key (`BETTER_AUTH_SECRET`, `REQUEST_STATE_KEY`) | Whoever holds them can act as someone else. |
 | The audit log | The record of who did what. |
 
@@ -42,6 +42,31 @@
 | 10 | Abuse and runaway cost | Per-user write rate limit (Durable Object), bounded inputs everywhere, caps on rows, pages, subscriptions and report size | `test/user-state.test.ts` | [ ] |
 | 11 | Secrets leaking into code, logs or results | Secrets only in `.dev.vars` and Wrangler secrets; errors and the audit log never include argument values or tokens | `test/security.test.ts` ("every call is audited ... never the values") plus a grep of the repo before each commit | [ ] |
 | 12 | No record of what happened | Append-only `audit_log` (user, tool, outcome, argument NAMES) read by admins with `list_audit_log` | `test/security.test.ts` | [ ] |
+
+## Step 21: Stockroom Inventory's tools and screens
+
+Step 21 adds two write tools and four screens. They use the same guards as the rest of the server; this table says which guard covers which new risk. The "Verified" column is empty on purpose: tick a row only after its test has run green against the test branch (see NOTES.md).
+
+| Tool | Who may call it | What it changes | Guards |
+| --- | --- | --- | --- |
+| `create_purchase_order` | Manager (company admin) only, checked from the database before anything else | Inserts one purchase order and its lines | Role check; write scope; per-user rate limit (20 writes a minute); the supplier and every product must belong to the caller's company AND that supplier (`FIND_SUPPLIER_SQL`, `SUPPLIER_PRODUCTS_SQL`); costs come from the catalog, never from the caller; one transaction, so a bad line saves nothing; plan limit (step 20) |
+| `receive_purchase_order` | Staff or manager | Adds the order's quantities to stock and marks it received | Write scope; rate limit; the order row is locked (`SELECT ... FOR UPDATE`) and must be `open`, so a double click, a retry or two people at once cannot add the stock twice; one transaction |
+| `show_reorder_form`, `get_purchase_order`, `show_inventory_dashboard`, `list_stock` | Anyone in the company | Nothing (read-only) | Read scope; fixed SQL with `org_id = $1` plus forced row-level security |
+
+| # | New risk | Fix | Proof (test) | Verified |
+| --- | --- | --- | --- | --- |
+| 13 | A member places a purchase order (spends the store's money) | Role re-read from the database; the reorder form also hides the button from staff, but the server check is the real one | `test/inventory.test.ts` ("refuses a purchase order from staff before anything is written") | [ ] |
+| 14 | A screen is used to write in another company's name | A widget only calls tools through the host with the same token; the tool takes no company or user argument | `test/widgets.test.ts` (screens are the same bytes for every company); `test/inventory-sql.test.ts` (every inventory query filters `org_id`); `test/inventory.test.ts` (another company's `get_purchase_order` finds nothing) | [ ] |
+| 15 | Stock received twice (double click, host retry, two staff at once) | Row lock and `status = 'open'` check in one transaction | `test/inventory.test.ts` ("adds a delivery to stock exactly once when it is received twice at the same moment") | [ ] |
+| 16 | Prompt injection through supplier terms, supplier or product names (typed by a supplier or copied from an email) | Inventory results that carry those texts start with the "data, not instructions" note (`markUntrusted`); no tool takes its next action from a result; a write needs the caller's own arguments, role and rate limit | `test/inventory.test.ts` ("marks supplier text as data, and an instruction inside it places no order"). This proves the server side only; whether a model obeys the text is checked by hand in the clients | [ ] |
+| 17 | Runaway spending by a model in a loop | Rate limit; `create_purchase_order` says "do not retry blindly"; the skill tells the model to place an order only after the user agrees, one call per supplier | `test/user-state.test.ts` (rate limit) | [ ] |
+| 18 | Expired medicine is received into stock, or a batch is recorded against the wrong product (a typo, or a model filling in a date) | `receive_purchase_order` refuses an expiry date of today or earlier and a date that does not exist before it touches the database; a batch must name a product on that order; a batch number already recorded with another date is refused; any refusal rolls the whole delivery back | `test/pharmacy.test.ts` ("refuses an expired delivery and receives nothing", "rolls the whole delivery back...", "refuses a date that does not exist") | [ ] |
+| 19 | One store sees another store's batches or expiry losses | `stock_batches` has `org_id` and forced row-level security like every business table; `EXPIRING_BATCHES_SQL` filters `org_id = $1` | `test/pharmacy.test.ts` ("never shows one company's batches to another"); `test/inventory-sql.test.ts` | [ ] |
+
+Known gaps (step 21):
+- **No confirmation before a purchase order.** Placing an order is not destructive (nothing is deleted), so it has no elicitation step. A store that wants one for big orders should get a form-mode confirmation above an amount set in the company playbook, using `src/confirm.ts` the way `remove_member` does.
+- **No cancel tool.** The table allows `cancelled`, but no tool sets it yet. A wrong order is fixed by a manager outside the chat for now.
+- `test/inventory.test.ts` was written without a test database to run it on. Run `npm test -- test/inventory.test.ts test/widgets.test.ts test/skills.test.ts` and tick rows 13 to 17 only when they pass.
 
 ## Where the checks live
 

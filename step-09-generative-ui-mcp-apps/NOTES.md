@@ -63,7 +63,7 @@ Final full `npm test` (real Neon test branch, Workers runtime, test embedder): *
 - [x] Screenshots are committed in this step's folder (`claude.png`, `chatgpt.png`, plus chart, form and receipt shots)
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file
-- [ ] Tagged `step-09-done` and pushed
+- [x] Tagged `step-09-done` and pushed
 - [ ] Submitted once through the form, or my response there updated
 
 ## Reflection

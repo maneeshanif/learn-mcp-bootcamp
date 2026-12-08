@@ -21,3 +21,16 @@ Everything else in this folder (sales tools, search, drafts, imports, reports, t
 - Inventory seed data for two sample companies, cross-tenant tests against a real Neon branch.
 - Choose at least two extras with need, why-simpler-is-not-enough and running cost; update NOTES.md.
 - SECURITY.md update, 25-prompt evaluation, CLIENT.md.
+
+## Update (second pass, 2026-12-06)
+Done since: the four screens, the weekly-reorder-review skill, the 25-prompt eval set, the SECURITY.md rows for the new write tools,
+`test/inventory.test.ts`, and a role-play `CLIENT.md` to fill in. The chosen extras and the ones left out are in NOTES.md. Still open: removing
+or keeping the sales code, inventory seed data for a second sample company on the live server, and the real tests and deploy.
+
+## Update (niche pass, 2026-12-08): the pharmacy client
+The client is a neighbourhood medical store (CLIENT.md, still a role-play). Its biggest stock problem after running out is medicine expiring on
+the shelf, so this pass adds `db/migrations/0018_batches_expiry.sql` (`stock_batches`: batch number, expiry date, quantity, the delivery it
+came on; forced row-level security), the read-only tool `list_expiring_stock`, optional batch numbers and expiry dates on
+`receive_purchase_order` (expired deliveries refused), an expiry step in the weekly-reorder-review skill, and a sample medical store
+(`npm run db:seed:pharmacy -- <orgId>`). Design choice: `stock_levels.on_hand` stays the count the app reorders from, and batches record when
+part of that stock expires. Selling at the counter does not reduce batches yet (no POS link), so a batch's quantity is what was received.

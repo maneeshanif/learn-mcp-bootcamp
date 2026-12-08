@@ -47,17 +47,18 @@ export function Section({ title, hint, children }: { title: string; hint?: strin
   );
 }
 
-export type KpiProps = { label: string; value: string; changePct: number | null; compareLabel?: string };
+/** `note`, when given, replaces the change line (for snapshot numbers, such as stock on hand, that have no earlier period). */
+export type KpiProps = { label: string; value: string; changePct: number | null; compareLabel?: string; note?: string };
 
 /** A headline number. The change is shown with an arrow AND words, so colour is never the only signal. */
-export function KpiCard({ label, value, changePct, compareLabel = "vs previous period" }: KpiProps) {
+export function KpiCard({ label, value, changePct, compareLabel = "vs previous period", note }: KpiProps) {
   const dir = changePct === null ? "flat" : changePct > 0 ? "up" : changePct < 0 ? "down" : "flat";
   return (
     <div className="kpi">
       <span className="kpi-label">{label}</span>
       <span className="kpi-value">{value}</span>
       <span className={`kpi-delta ${dir}`}>
-        {changePct === null ? "No earlier period to compare" : `${dir === "up" ? "▲" : dir === "down" ? "▼" : "•"} ${Math.abs(changePct)}% ${compareLabel}`}
+        {note ?? (changePct === null ? "No earlier period to compare" : `${dir === "up" ? "▲" : dir === "down" ? "▼" : "•"} ${Math.abs(changePct)}% ${compareLabel}`)}
       </span>
     </div>
   );

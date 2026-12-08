@@ -40,6 +40,14 @@ Client support: as of the client matrix, neither Claude nor ChatGPT delivers the
 - I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
 - This step has no `scripts/check-architecture.sh` (the README only asks for it from step 17).
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** Events let the server tell the client when something happens, and every event carries the company, user and request so the consumer can re-check who may still see it before delivering.
+- **What was hard and how I got past it:** A fix from step 14 was missing in this copy, and one test timed out on a slow network. Comparing the two steps' code found the missing fix.
+- **What I will learn next on my own:** How the Events extension is adopted by clients, and how to keep event delivery reliable when a client is offline.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -52,6 +60,6 @@ Client support: as of the client matrix, neither Claude nor ChatGPT delivers the
 - [x] It works in ChatGPT (custom MCP server, through the fallback)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-15-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-15-done` and pushed
 - [ ] Submitted once through the form (not done)

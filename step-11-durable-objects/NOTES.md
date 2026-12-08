@@ -33,6 +33,14 @@ Resources made for this step (none shared with step 10): D1 `learn-mcp-step-11-a
 - This step has no `scripts/check-architecture.sh` (the README only asks for it from step 17).
 - The test account, Cloudflare resource deletions and Neon branch deletions were done with the owner's approval.
 
+## Reflection
+
+> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
+
+- **What I learned:** A Durable Object is the right place for small state that must be exact for one user, such as a draft order or a rate limit, and its name must be built from the verified company and user, never from tool input, or one user could reach another's object.
+- **What was hard and how I got past it:** A test failed because it used a made-up clock near 1970 while the object's alarm cleaned up with the real clock, so the alarm wiped the test data. Reading the alarm code showed the mismatch; the test now uses real time.
+- **What I will learn next on my own:** How Durable Objects behave under heavy load and how to move data out of one safely when its shape changes.
+
 ## Submission checklist
 
 - [ ] Your fork is synced with the bootcamp repo (not checked)
@@ -44,6 +52,6 @@ Resources made for this step (none shared with step 10): D1 `learn-mcp-step-11-a
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png` (submitted orders) plus `claude-rate-limit.png` and `chatgpt-rate-limit.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Reflection: _left for the learner to write in their own words: what I learned, what was hard and how I got past it, what I will learn next on my own_
-- [ ] Tagged `step-11-done` and pushed
+- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Tagged `step-11-done` and pushed
 - [ ] Submitted once through the form (not done)
