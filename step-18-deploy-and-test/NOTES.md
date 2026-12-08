@@ -56,7 +56,7 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works
 - [x] Tenant isolation: the cross-tenant suites pass (`test/tenancy/`, `test/security.test.ts`)
 - [ ] Release pipeline run end to end with a manual approval (not done)
-- [ ] Gradual rollout and rollback tried (not done)
+- [x] Gradual rollout and rollback tried (10% then 100%, then rolled back; see "Gradual rollout and rollback (2026-12-08)")
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
@@ -64,3 +64,16 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - [x] Reflection (draft, to be reworded in my own words): see below
 - [x] Tagged `step-18-done` and pushed
 - [ ] Submitted once through the form (not done)
+
+## Gradual rollout and rollback (2026-12-08)
+
+Production Worker `learn-mcp-step-18`, run from this folder.
+
+1. Current version before the drill: `8cdd4341-40da-47f4-9256-dfb399806990` (100%), from `npx wrangler deployments status --env production`.
+2. Built and uploaded a new version without sending it traffic:
+   `npm run build:skills && npm run build:widgets`, then `npx wrangler versions upload --env production --message "step-18 gradual rollout drill"` → new version `31d1d52b-035b-4ffe-9a67-da962beb13ce`.
+3. Gradual rollout: `npx wrangler versions deploy 31d1d52b-035b-4ffe-9a67-da962beb13ce@10% 8cdd4341-40da-47f4-9256-dfb399806990@90% --env production -y`. Deployment status showed the split: 10% new, 90% old.
+4. Full rollout: `npx wrangler versions deploy 31d1d52b-035b-4ffe-9a67-da962beb13ce@100% --env production -y` → 100% new.
+5. Rollback: `npx wrangler rollback 8cdd4341-40da-47f4-9256-dfb399806990 --env production -y` → old version back at 100% (status: `(100%) 8cdd4341-...`).
+
+What I learned: `versions upload` puts code on Cloudflare without traffic, so a release can be checked at a small percentage first; a rollback is one command and takes seconds, and it brings back code only (secrets, D1, KV and Neon data are not rolled back), so schema changes must stay backward compatible.
