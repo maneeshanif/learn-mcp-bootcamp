@@ -68,3 +68,7 @@ Re-tested on 2026-12-10 after the move: `get_sales_summary` returned real data (
 ## Evals (2026-12-10)
 
 `npm run evals` needs an Anthropic API key, which I don't have, so I ran the 30 prompts by hand in claude.ai against the live step 17 server (the zero-cost route). I recorded 23: 18 passed, 3 failed (4, 12, 18) and 2 reasonably asked first (15, 19). I skipped 5 that would change real data or send invitations, and 29 and 30 are not recorded because the browser stopped and my Claude usage was near its limit. The biggest finding is that `find_products` returned nothing for "rice" and "tea" although both sell, which also made prompt 12 fail. Full table and next steps: `evals/manual-run-2026-12-10.md`.
+
+## CI (2026-12-10)
+
+The GitHub Actions workflow `.github/workflows/step-17-ci.yml` now runs the architecture check, typecheck and all tests on every push against a throwaway pgvector Postgres started inside the runner, so it needs no secrets and never touches Neon. Run 48665226051 passed (green).

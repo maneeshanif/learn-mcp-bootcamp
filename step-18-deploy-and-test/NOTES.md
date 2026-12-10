@@ -85,3 +85,7 @@ On 2026-12-10 I redeployed it to a second free Cloudflare account, and it is liv
 There it has its own D1 sign-in database (with the old users and companies imported), KV namespace, queues with dead-letter queues, Workflow, and two new Hyperdrive configs with caching off on this step's existing Neon branch; no connection string is a Worker secret.
 Steps 19 to 21 stay on my main account.
 The new server answers and its sign-in flow works; on 2026-12-10 the Claude and ChatGPT connectors were still being reconnected to the new URL, so a signed-in tool call through it is not yet recorded here (the earlier `claude.png` and `chatgpt.png` show the step when it ran on the first account).
+
+## Release pipeline status (2026-12-10)
+
+The test job of `.github/workflows/step-18-release.yml` now runs on every push against a throwaway pgvector Postgres in the runner (no secrets) and passes (run 48665225960, green). The staging and production deploy jobs only run once the repository variable `RELEASE_ENABLED` is `true` and the Cloudflare token for the second account, the account ID and a `production` environment with a required reviewer exist, so the end-to-end release with a manual approval is still not done.
