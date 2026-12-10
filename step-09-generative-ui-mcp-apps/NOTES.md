@@ -71,3 +71,10 @@ Final full `npm test` (real Neon test branch, Workers runtime, test embedder): *
 I learned that a screen in a chat is just another client of the same server: the widget collects input, and the server still decides who the caller is, which company they belong to and what is allowed, so adding a form did not need a new trust model.
 The hard part was the sandbox: a page that loads anything from outside shows up blank, and I could not see the form's dropdowns in screenshots; I got past it by inlining everything into one file, adding a test that fails on any outside address, and driving the form with the keyboard in both clients.
 Next I will learn to make the screens themselves tested (rendering the React code in a test) and to try a bigger customer list with a search box on my own.
+
+## Status of the live server (2026-12-10)
+
+I deployed this step as its own Worker, `learn-mcp-step-09`, and tested it live in Claude and ChatGPT; the `claude.png` and `chatgpt.png` screenshots in this folder were taken while it was live.
+Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database and its Hyperdrive configs to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
+The code, migrations, `step-09-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
+Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.

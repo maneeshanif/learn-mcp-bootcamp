@@ -70,3 +70,10 @@ Link: _to be added after I record it_
 I learned that search by meaning is a measuring problem as much as a building problem: a threshold, a question set and a test that fails when retrieval gets worse tell me more than any one good answer, and a search that can say "the policies don't cover this" is safer than one that always answers.
 The hard part was keeping everything inside one company, and keeping the tests offline and fast while the real model only runs remotely; I got past it by setting the company per transaction under forced row-level security and by using a deterministic test embedder in CI and the real model only for the tuning run.
 Next I will learn to build a larger question set from real client questions and to turn on the HNSW index settings and iterative scans on my own, to see where search by meaning starts to need them.
+
+## Status of the live server (2026-12-10)
+
+I deployed this step as its own Worker, `learn-mcp-step-08`, and tested it live in Claude and ChatGPT; the `claude.png` and `chatgpt.png` screenshots in this folder were taken while it was live.
+Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database and its Hyperdrive configs to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
+The code, migrations, `step-08-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
+Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.

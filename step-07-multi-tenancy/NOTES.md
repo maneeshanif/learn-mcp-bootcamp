@@ -46,3 +46,10 @@ The final full `npm test` run is recorded below (real Neon test branches, Worker
 I learned that tenancy is a routing problem plus a proof problem: one place decides which database a request may touch, and tests that try to cross it matter more than the policy itself.
 The hard part was the deployed sign-in and company picker, which worked locally but stuck in Claude and ChatGPT; I got past it by reading the page's served script in the browser and finding the lost backslash, then reconnecting cleanly.
 Next I will learn to turn on verified email or single sign-on for invitations on my own, and to measure how the dedicated database behaves under load.
+
+## Status of the live server (2026-12-10)
+
+I deployed this step as its own Worker, `learn-mcp-step-07`, and tested it live in Claude and ChatGPT; the `claude.png` and `chatgpt.png` screenshots in this folder were taken while it was live.
+Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database and its Hyperdrive configs to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
+The code, migrations, `step-07-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
+Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.

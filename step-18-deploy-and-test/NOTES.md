@@ -1,4 +1,4 @@
-**Live server:** https://learn-mcp-step-18.manees7865.workers.dev/mcp
+**Live server:** https://learn-mcp-step-18.anees-stockroom.workers.dev/mcp
 
 Staging (not used by the clients): https://learn-mcp-step-18-staging.manees7865.workers.dev/mcp
 
@@ -77,3 +77,11 @@ Production Worker `learn-mcp-step-18`, run from this folder.
 5. Rollback: `npx wrangler rollback 8cdd4341-40da-47f4-9256-dfb399806990 --env production -y` → old version back at 100% (status: `(100%) 8cdd4341-...`).
 
 What I learned: `versions upload` puts code on Cloudflare without traffic, so a release can be checked at a small percentage first; a rollback is one command and takes seconds, and it brings back code only (secrets, D1, KV and Neon data are not rolled back), so schema changes must stay backward compatible.
+
+## Moved to a second Cloudflare account (2026-12-10)
+
+I first deployed this step on my main account and tested it live in Claude and ChatGPT (the `claude.png` and `chatgpt.png` screenshots here). Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), its Hyperdrive configs were deleted to make room for later steps, so that URL stopped reaching Neon.
+On 2026-12-10 I redeployed it to a second free Cloudflare account, and it is live again at **https://learn-mcp-step-18.anees-stockroom.workers.dev/mcp** (the `production` environment).
+There it has its own D1 sign-in database (with the old users and companies imported), KV namespace, queues with dead-letter queues, Workflow, and two new Hyperdrive configs with caching off on this step's existing Neon branch; no connection string is a Worker secret.
+Steps 19 to 21 stay on my main account.
+The new server answers and its sign-in flow works; on 2026-12-10 the Claude and ChatGPT connectors were still being reconnected to the new URL, so a signed-in tool call through it is not yet recorded here (the earlier `claude.png` and `chatgpt.png` show the step when it ran on the first account).

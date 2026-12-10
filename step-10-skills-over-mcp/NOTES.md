@@ -64,3 +64,10 @@ Skills over MCP: one shared skill and one skill per company, served by the same 
 I learned that a skill is just text the server hands to the model, so the real work is deciding who gets which text: the shared skill holds no data, and each company's playbook is built from the caller's own row and shown as quoted data, never as instructions.
 The hard part was proving it: the extension only shows cache fields on the newer protocol version, so my first cache test saw nothing, and I got past it by sending real 2026-07-28 requests and by checking that ChatGPT's missing support still left a working fallback tool.
 Next I will learn how a client decides to approve a skill again when its digest changes, and try making the playbook a set of small documents on my own.
+
+## Status of the live server (2026-12-10)
+
+I deployed this step as its own Worker, `learn-mcp-step-10`, and tested it live in Claude and ChatGPT; the `claude.png` and `chatgpt.png` screenshots in this folder were taken while it was live.
+Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database and its Hyperdrive configs to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
+The code, migrations, `step-10-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
+Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.

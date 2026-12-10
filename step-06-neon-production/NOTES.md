@@ -90,3 +90,10 @@ The query check runs every query a tool uses twice for the same company: once as
 - **What I learned:** the database can keep companies apart even when my query forgets to, but that very safety hides the bug: the data matrix passed while a query had no `org_id` filter, and only running the query as a role that skips RLS showed it.
 - **What was hard and how I got past it:** forced RLS broke my seed script, because one statement could not copy from the demo company into another. I solved it by setting the company twice, once to read and once to write. Making slow tests reliable was also hard (every connection costs time), so I batched the seed inserts and gave the matrix its own timeouts.
 - **What I will learn next on my own:** how to design a tenant router for companies that need their own database (step 7), and how to read `EXPLAIN` output to check that the `org_id`-first indexes are really used.
+
+## Status of the live server (2026-12-10)
+
+I deployed this step as its own Worker, `learn-mcp-step-06`, and tested it live in Claude and ChatGPT; the `claude.png` and `chatgpt.png` screenshots in this folder were taken while it was live.
+Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database and its Hyperdrive configs to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
+The code, migrations, `step-06-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
+Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.

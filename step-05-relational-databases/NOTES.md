@@ -164,3 +164,10 @@ Every foreign key includes `org_id`, so a row can only point at a row of its own
 - **What I learned:** a table is easiest to design by asking "which key does this fact depend on?", and putting the company inside every key and foreign key means Postgres itself refuses a row that points at another company's data.
 - **What was hard and how I got past it:** the model-facing tools had to be both safe and useful. I solved it by giving the model a list of named questions instead of SQL, and by testing against a real Neon branch, because a mock would not have caught a wrong query. The flat-versus-normalized comparison also taught me that two designs can both look right until you ask who a customer's city belongs to.
 - **What I will learn next on my own:** how Hyperdrive and Postgres row-level security protect these queries (step 6), and how to read a query plan to see why one query is slower than another.
+
+## Status of the live server (2026-12-10)
+
+I deployed this step as its own Worker, `learn-mcp-step-05`, and tested it live in Claude and ChatGPT; the `claude.png` and `chatgpt.png` screenshots in this folder were taken while it was live.
+Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
+The code, migrations, `step-05-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
+Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.

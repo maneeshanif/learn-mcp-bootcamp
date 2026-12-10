@@ -10,7 +10,7 @@
 	// This is also the OAuth issuer and the base of the MCP resource URL, so it must be
 	// the exact public address of this Worker.
 	"vars": {
-		"BETTER_AUTH_URL": "https://learn-mcp-step-17.manees7865.workers.dev",
+		"BETTER_AUTH_URL": "https://learn-mcp-step-17.anees-stockroom.workers.dev",
 		// Below this similarity (0 to 1) a search abstains instead of offering the closest wrong passage.
 		// Tuned with the real model by `npm run eval:retrieval` (see NOTES.md).
 		"SEARCH_THRESHOLD": "0.55",
@@ -27,7 +27,7 @@
 		{
 			"binding": "AUTH_DB",
 			"database_name": "learn-mcp-step-17-auth",
-			"database_id": "00377f68-e7c2-4b97-b90f-ba6b8ecbecb9",
+			"database_id": "7b06827f-727f-44b0-a5af-d3d5fbb2767c",
 			"migrations_dir": "migrations"
 		}
 	],
@@ -43,12 +43,12 @@
 	// (`wrangler hyperdrive create learn-mcp-step-17-acme --connection-string=<connector URL of database enterprise_acme> --caching-disabled`).
 	// A new dedicated company means a new binding here and one row in the D1 `tenants` table (see TENANCY.md).
 	"hyperdrive": [
-		{ "binding": "HYPERDRIVE", "id": "a26d160ddffa4ce1b65a95a9e62bbff5" },
-		{ "binding": "HYPERDRIVE_ACME", "id": "4353d4656f3845abb524d582dbd04fd6" }
+		{ "binding": "HYPERDRIVE", "id": "713377c45df8499c9e038ef3ac934cc6" },
+		{ "binding": "HYPERDRIVE_ACME", "id": "ffaabab4b68541c6ad36bd7a7cf0593e" }
 	],
 	// Per-company settings cache. Keys always start with the company: org:<orgId>:settings (see src/tenant.ts).
 	// Made with `npx wrangler kv namespace create learn-mcp-step-17-settings`.
-	"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "572c7f01e9914688a0d3840e3eaf7a66" }],
+	"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "b7787a4b6ac840dd92b8f7c910a19f97" }],
 	// Better Auth imports "zod/v4" while the MCP SDK imports "zod". Both would be bundled as two
 	// separate copies and the Worker would stop at startup with "ZodLazy is not a constructor".
 	// Pointing "zod/v4" at "zod" gives the bundle one copy.

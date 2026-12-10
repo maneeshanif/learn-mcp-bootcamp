@@ -1,4 +1,4 @@
-**Live server:** https://learn-mcp-step-17.manees7865.workers.dev/mcp
+**Live server:** https://learn-mcp-step-17.anees-stockroom.workers.dev/mcp
 
 # Step 17 notes
 
@@ -56,3 +56,11 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 - [x] Reflection (draft, to be reworded in my own words): see below
 - [x] Tagged `step-17-done` and pushed
 - [ ] Submitted once through the form (not done)
+
+## Moved to a second Cloudflare account (2026-12-10)
+
+I first deployed this step on my main account and tested it live in Claude and ChatGPT (the `claude.png` and `chatgpt.png` screenshots here). Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), its Hyperdrive configs were deleted to make room for later steps, so that URL stopped reaching Neon.
+On 2026-12-10 I redeployed it to a second free Cloudflare account, and it is live again at **https://learn-mcp-step-17.anees-stockroom.workers.dev/mcp**.
+There it has its own D1 sign-in database (with the old users and companies imported), KV namespace, queues with dead-letter queues, Workflow, and two new Hyperdrive configs with caching off on this step's existing Neon branch; no connection string is a Worker secret.
+Steps 19 to 21 stay on my main account.
+Re-tested on 2026-12-10 after the move: `get_sales_summary` returned real data (Rs 520,240 from 144 orders) through the new URL in Claude (`claude-live-2026-12-10.png`) and ChatGPT (`chatgpt-live-2026-12-10.png`).

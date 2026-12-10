@@ -125,14 +125,14 @@
 		// production: its OWN Worker, D1, KV, Hyperdrive configs, queues and Workflow, so a bad release here cannot touch the other environments.
 		"production": {
 			"name": "learn-mcp-step-18",
-			"vars": { "BETTER_AUTH_URL": "https://learn-mcp-step-18.manees7865.workers.dev", "SEARCH_THRESHOLD": "0.55", "ENFORCE_TOOL_SCOPES": "false" },
+			"vars": { "BETTER_AUTH_URL": "https://learn-mcp-step-18.anees-stockroom.workers.dev", "SEARCH_THRESHOLD": "0.55", "ENFORCE_TOOL_SCOPES": "false" },
 			"ai": { "binding": "AI" },
-			"d1_databases": [{ "binding": "AUTH_DB", "database_name": "learn-mcp-step-18-auth", "database_id": "fc77f2a9-6d3b-4640-920b-cb097f5692b7", "migrations_dir": "migrations" }],
+			"d1_databases": [{ "binding": "AUTH_DB", "database_name": "learn-mcp-step-18-auth", "database_id": "5375d536-8988-4850-9709-f69b0688e5c7", "migrations_dir": "migrations" }],
 			"hyperdrive": [
-				{ "binding": "HYPERDRIVE", "id": "bf920ccf026e4169ae4875ccbc732e7a" },
-				{ "binding": "HYPERDRIVE_ACME", "id": "0f4e79d235f04d0b8adf1729a22d09ee" }
+				{ "binding": "HYPERDRIVE", "id": "ee31ad4496cf4ae4bbb3e909b797aa00" },
+				{ "binding": "HYPERDRIVE_ACME", "id": "5f947662b5134a809f3314151e5df27d" }
 			],
-			"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "e22d9667c6094153ab5b27f2640a7a8f" }],
+			"kv_namespaces": [{ "binding": "SETTINGS_KV", "id": "a0e442d0131c431aaa2e13c15d362e4e" }],
 			"durable_objects": { "bindings": [{ "name": "USER_STATE", "class_name": "UserState" }, { "name": "COMPANY_EVENTS", "class_name": "CompanyEvents" }] },
 			"migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserState"] }, { "tag": "v2", "new_sqlite_classes": ["CompanyEvents"] }],
 			"queues": {
