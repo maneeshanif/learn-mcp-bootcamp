@@ -26,6 +26,19 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    services:
+      # A throwaway Postgres with pgvector inside the runner: the tests never touch Neon and need no secrets.
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # Test-only values for the throwaway database above (not secrets).
+      OWNER_TEST_URL: postgres://postgres:test@localhost:5432/postgres
+      CONNECTOR_PASSWORD: ci-only-connector-password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,16 +48,17 @@ jobs:
           cache-dependency-path: step-18-deploy-and-test/package-lock.json
       - run: npm ci
       - run: bash scripts/check-architecture.sh
-      - name: Test environment
+      - name: Test database and environment
         run: |
-          printf 'BETTER_AUTH_SECRET=%s\nBETTER_AUTH_URL=http://localhost:8787\nREQUEST_STATE_KEY=%s\nOWNER_TEST_URL=%s\nCONNECTOR_PASSWORD=%s\n' \
-            "${{ secrets.BETTER_AUTH_SECRET }}" "ci-only-request-state-key-0123456789abcdef" "${{ secrets.OWNER_TEST_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
+          PGPASSWORD=test psql -h localhost -U postgres -c 'CREATE DATABASE enterprise_acme'
+          printf 'BETTER_AUTH_SECRET=ci-only-better-auth-secret-0123456789abcdef\nBETTER_AUTH_URL=http://localhost:8787\nREQUEST_STATE_KEY=ci-only-request-state-key-0123456789abcdef\nOWNER_TEST_URL=%s\nCONNECTOR_PASSWORD=%s\n' "$OWNER_TEST_URL" "$CONNECTOR_PASSWORD" > .dev.vars
       - run: npm run typecheck
       - run: npm test
 
   staging:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Deploys only once the deploy secrets exist: set the repository VARIABLE RELEASE_ENABLED=true (Settings > Secrets and variables > Actions > Variables).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.RELEASE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: staging
