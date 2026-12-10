@@ -1,17 +1,31 @@
 # CLIENT.md: Stockroom Inventory for a neighbourhood medical store
 
-> ⚠️ **ROLE-PLAY, NOT A REAL CLIENT.** The step 21 README allows "a real small business, or a classmate playing one". This file is set up for a **classmate, relative or friend playing the owner of a neighbourhood medical store (pharmacy) in Karachi**. Nothing below is a real interview, a real quote or a real result yet.
+> **Real client: Babar Ali, Al Noor Medical Store, Sector 20, Landhi Industrial Area, Karachi.** I talked to him and showed him the app on 4 December 2026. What he said is recorded below in his words. Lines still marked **[FILL IN]** were not covered in that talk; they stay blank until I ask him, and nothing in them is guessed.
 >
-> Every line marked **[FILL IN]** must be written by me (the learner) from the actual conversation. The questions, scope, price and tests were drafted by Claude before the talk as a starting point. Change any of them that the talk proves wrong. Never present this as feedback from a real store. If a real store owner agrees to talk, replace "role-play" with their store and say so here.
+> The questions, scope, price and tests below were drafted by Claude before the talk as a starting point. The demo used the sample store data from `npm run db:seed:pharmacy` (fictional distributors and costs, shown on the live server as the company "Al-Noor Medical Store (demo)"), not his real stock.
 
 | | |
 | --- | --- |
-| Client (role-play) | "[FILL IN: store name]" medical store, [FILL IN: area], Karachi |
-| Played by | [FILL IN: first name], playing the owner. Real shop experience: [FILL IN: none / works in a shop / family runs one] |
-| Date of discovery talk | [FILL IN] |
-| Date of demo | [FILL IN] |
+| Client | **Babar Ali**, owner of **Al Noor Medical Store**, Sector 20, Landhi Industrial Area, Karachi (a real store owner) |
+| How we met | [FILL IN: in person at the store / phone], [FILL IN: how I know him] |
+| Date of discovery talk | 4 December 2026 |
+| Date of demo | 4 December 2026 (same visit) |
 | Live server used in the demo | https://learn-mcp-step-21.manees7865.workers.dev/mcp |
 | Demo data | The sample medical store from `npm run db:seed:pharmacy` (fictional distributors, generic medicine names, made-up costs). No real store data is used. |
+
+## 0. Babar Ali in his own words (short form)
+
+Only what he actually said or did. A blank stays a blank; nothing here is guessed.
+
+| Question | His answer (quote where possible) |
+| --- | --- |
+| His stock and expiry problem today | [FILL IN] |
+| Screens he saw in the demo | The stock counts (stock table) and the inventory dashboard |
+| His reaction, in his own words | "Top notch, munna" (as I remember it from the talk; not a recording) |
+| Would he use it? | Yes, he agreed to try it: I gave it to him free for two months as a trial |
+| Would he pay, and how much per month? | Not discussed yet; we agreed a free two-month trial first. [FILL IN after the trial] |
+| What he asked to change or add | [FILL IN] |
+| How he uses it during the trial | [FILL IN: on my laptop when I visit / connected in his own Claude] |
 
 ## Why this niche
 
@@ -79,8 +93,8 @@ Draft (see NOTES.md "Price"): **$29 a month (about Rs 8,000)** per store on the 
 
 Check current prices on [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [Neon pricing](https://neon.com/pricing) before quoting.
 
-What the owner said about the price: **[FILL IN, their words]**
-Price we agreed (or why we did not): **[FILL IN]**
+What the owner said about the price: **Not discussed yet: we started with a free two-month trial (from 4 December 2026).**
+Price we agreed (or why we did not): **None yet. I will ask about a monthly price at the end of the trial. [FILL IN then]**
 
 ## 4. Business value (fill in from the talk)
 

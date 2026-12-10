@@ -27,7 +27,7 @@ Written by Claude in a project thread on 2026-12-06 at the learner's request. **
 
 ### The client
 
-Stockroom Inventory for a **small neighbourhood medical store** (pharmacy) in Karachi: one owner who is also the manager, two or three counter staff, 300 to 1,500 products, five to ten distributors who visit or take orders by phone or WhatsApp. The client in `CLIENT.md` is a **role-play** (a classmate playing the owner), which the step README allows. No real store was interviewed.
+Stockroom Inventory for a **small neighbourhood medical store** (pharmacy) in Karachi: one owner who is also the manager, two or three counter staff, 300 to 1,500 products, five to ten distributors who visit or take orders by phone or WhatsApp. The client in `CLIENT.md` is **Babar Ali**, owner of Al Noor Medical Store in Sector 20, Landhi Industrial Area, Karachi: a real store owner I showed the app to on 4 December 2026 (stock counts and the dashboard; his words: "Top notch, munna"). He is on a free two-month trial; price and the acceptance tests are still to do with him.
 
 ### Screens (Core row "Screens in the chat")
 
