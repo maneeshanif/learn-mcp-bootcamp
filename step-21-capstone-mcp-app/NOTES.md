@@ -129,13 +129,13 @@ Suggested: **Pro plan, $29 a month (about Rs 8,000)** per store, 5,000 tool call
 
 ### Evaluation (25 prompts)
 
-`evals/inventory-prompts.json`: 25 prompts from a store helper and the owner, using the sample medical store's names (three are expiry questions), each with the expected tool, arguments and screen. Run it with `npm run evals:inventory` (needs `ANTHROPIC_API_KEY`, `STAGING_MCP_URL`, `STAGING_MCP_TOKEN` in `.dev.vars`, and the new code deployed to staging). **Not run yet.**
+`evals/inventory-prompts.json`: 25 prompts from a store helper and the owner, using the sample medical store's names (three are expiry questions), each with the expected tool, arguments and screen. Run it with `npm run evals:inventory` (needs `ANTHROPIC_API_KEY`, `STAGING_MCP_URL`, `STAGING_MCP_TOKEN` in `.dev.vars`, and the new code deployed to staging). The automated run is not done (no API key); the manual run is below.
 
 | Run | Where | Right tool | Right screen | Notes |
 | --- | --- | --- | --- | --- |
-| _to fill in_ | `npm run evals:inventory` | _/25_ | _/25_ | |
-| _to fill in_ | claude.ai, by hand (at least prompts 6, 10, 13, 17) | | | |
-| _to fill in_ | ChatGPT, by hand (same prompts) | | | |
+| not run | `npm run evals:inventory` | | | No Anthropic API key |
+| 2026-12-10 | claude.ai, by hand (22 of 25) | 20/22 | | 2 blocked by a skill permission prompt; see `evals/manual-run-2026-12-10.md` |
+| not run | ChatGPT, by hand | | | |
 
 ### Required reading
 
@@ -168,7 +168,7 @@ _To write yourself after reading [Sell the work, not the software](https://agent
 
 ## Not done / not tested
 
-- The 25-prompt eval was not run: it needs ANTHROPIC_API_KEY, STAGING_MCP_URL and STAGING_MCP_TOKEN.
+- The 25-prompt eval could not run automatically (no ANTHROPIC_API_KEY), so I ran it by hand in claude.ai on 2026-12-10; see "Evals (2026-12-10)" below.
 - Not decided: whether to remove the carried-over sales code. It stays for now; decide after the client talk.
 - No project defence video, no run of `MANUAL-TEST-PLAN.md`, no real client talk.
 
@@ -188,7 +188,7 @@ _To write yourself after reading [Sell the work, not the software](https://agent
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works
 - [x] Tenant isolation: every inventory table has `org_id` and forced row-level security; the cross-tenant suites pass
 - [x] At least two justified extras: the weekly-reorder-review skill with the playbook, and self-serve plans and billing (see above; not tested yet)
-- [ ] `CLIENT.md` (role-play written, your real notes and results still to fill in) and a 25-prompt eval run (prompts written, not run)
+- [ ] `CLIENT.md` (role-play written, your real notes and results still to fill in); 25-prompt eval: run by hand in claude.ai on 2026-12-10, 20 of 22 run passed (see `evals/manual-run-2026-12-10.md`)
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots showing at least three screens chosen from intent in Claude and in ChatGPT (dashboard, stock table, expiry list, reorder form, received PO)
@@ -199,3 +199,7 @@ _To write yourself after reading [Sell the work, not the software](https://agent
 - [x] Reflection (draft, to be reworded in my own words): see below
 - [x] Tagged `step-21-done` and pushed
 - [ ] Submitted once through the form (not done)
+
+## Evals (2026-12-10)
+
+`npm run evals:inventory` needs an Anthropic API key, which I don't have, so I ran the 25 inventory prompts by hand in claude.ai against the live server (the zero-cost route). I ran 22 (three would have changed live stock or created more purchase orders): 20 passed, 2 were blocked before any tool call by a skill-file permission prompt, and none picked a wrong tool. Results, and what I will change, are in `evals/manual-run-2026-12-10.md`. The run created one real purchase order in the demo data (PO-20261210-300BA7), which showed that `create_purchase_order` has no confirmation step.

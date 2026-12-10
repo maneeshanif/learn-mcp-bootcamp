@@ -27,7 +27,7 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 
 ## Not done / not tested
 
-- `npm run evals` (the model-in-the-loop evals) was **not run**: it needs a Claude API key and a staging access token that I do not have in this setup.
+- `npm run evals` (the model-in-the-loop evals) was **not run automatically**: it needs a Claude API key I do not have. I ran the prompts by hand in claude.ai instead on 2026-12-10 (see "Evals (2026-12-10)" below).
 - I did not look at Workers Logs or traces in the Cloudflare dashboard, so I have not seen the spans arrive; the code and `test/observability.test.ts` cover them.
 - Writes, confirmations and tasks were not exercised in the clients here (they were in steps 13 to 16).
 - I did not run the clients as a second user in another company; cross-company separation is covered by the tests.
@@ -48,7 +48,7 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 - [x] The server is deployed to my own Cloudflare account and the `/mcp` URL works
 - [x] Tenant isolation: the cross-tenant suites pass (`test/tenancy/`, `test/security.test.ts`)
 - [x] Architecture check passes (`npm run check:architecture`)
-- [ ] Evals run and results saved (not run)
+- [x] Evals run and results saved (by hand in claude.ai on 2026-12-10, 18 of 23 recorded passed; see `evals/manual-run-2026-12-10.md`)
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
@@ -64,3 +64,7 @@ On 2026-12-10 I redeployed it to a second free Cloudflare account, and it is liv
 There it has its own D1 sign-in database (with the old users and companies imported), KV namespace, queues with dead-letter queues, Workflow, and two new Hyperdrive configs with caching off on this step's existing Neon branch; no connection string is a Worker secret.
 Steps 19 to 21 stay on my main account.
 Re-tested on 2026-12-10 after the move: `get_sales_summary` returned real data (Rs 520,240 from 144 orders) through the new URL in Claude (`claude-live-2026-12-10.png`) and ChatGPT (`chatgpt-live-2026-12-10.png`).
+
+## Evals (2026-12-10)
+
+`npm run evals` needs an Anthropic API key, which I don't have, so I ran the 30 prompts by hand in claude.ai against the live step 17 server (the zero-cost route). I recorded 23: 18 passed, 3 failed (4, 12, 18) and 2 reasonably asked first (15, 19). I skipped 5 that would change real data or send invitations, and 29 and 30 are not recorded because the browser stopped and my Claude usage was near its limit. The biggest finding is that `find_products` returned nothing for "rice" and "tea" although both sell, which also made prompt 12 fail. Full table and next steps: `evals/manual-run-2026-12-10.md`.
