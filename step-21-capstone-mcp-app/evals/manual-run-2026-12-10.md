@@ -53,4 +53,4 @@ How I ran it:
 
 - **Finding 3 (no confirmation):** `create_purchase_order` now asks the person to type "order" before it places anything (the step 16 pattern: a form where the client supports it, otherwise a sealed confirmation_token bound to this company, user and these exact arguments, valid for 5 minutes). The reorder form shows the same "type order to confirm" step. Tests: a first call places nothing, a wrong word or changed arguments are refused.
 - **Finding 2 (confusing empty form):** a reorder form filtered to one supplier now says that none of the low items come from that supplier and names the suppliers that do have low items (`low_elsewhere`). Test added.
-- These changes are in the code and the test suite. They are **not deployed to production yet** (the owner decides when), and prompts 11 and 13 have not been re-run against them.
+- Deployed to production on 2026-12-10 (version 647f2c48). Prompt 13 re-checked live: the confirmation form appeared, and declining it placed nothing. Prompt 11 has not been re-run.

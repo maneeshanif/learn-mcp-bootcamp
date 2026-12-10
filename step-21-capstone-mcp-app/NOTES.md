@@ -204,4 +204,10 @@ _To write yourself after reading [Sell the work, not the software](https://agent
 
 `npm run evals:inventory` needs an Anthropic API key, which I don't have, so I ran the 25 inventory prompts by hand in claude.ai against the live server (the zero-cost route). I ran 22 (three would have changed live stock or created more purchase orders): 20 passed, 2 were blocked before any tool call by a skill-file permission prompt, and none picked a wrong tool. Results, and what I will change, are in `evals/manual-run-2026-12-10.md`. The run created one real purchase order in the demo data (PO-20261210-300BA7), which showed that `create_purchase_order` has no confirmation step.
 
-Fixes after the eval (2026-12-10, evening, not deployed yet): `create_purchase_order` now needs the person to type "order" (step 16 confirmation pattern, also in the reorder form), and a supplier-filtered reorder form names the suppliers that do have low items. Tests cover both. See `evals/manual-run-2026-12-10.md`.
+Fixes after the eval (2026-12-10, evening; deployed to production the same night, see below): `create_purchase_order` now needs the person to type "order" (step 16 confirmation pattern, also in the reorder form), and a supplier-filtered reorder form names the suppliers that do have low items. Tests cover both. See `evals/manual-run-2026-12-10.md`.
+
+## Production deploy of the eval fixes (2026-12-10)
+
+- `npm run deploy:production` from commit e7a1f5e. Previous version `c6722123-8e40-4617-b3d4-bc3c7201ca66`, new version `647f2c48-a8f9-40ba-a297-5498f1b7d6a5`.
+- Rollback if needed: `npm run rollback:production -- c6722123-8e40-4617-b3d4-bc3c7201ca66` (code only; no data or schema changed).
+- Checked live in claude.ai: asking to order 5 strips of Omeprazole 20mg made `create_purchase_order` show the confirmation form ("This will place a purchase order with Indus Pharma Supply for: 5 x Omeprazole 20mg capsules (strip of 14) ... To confirm, type: order"). I declined it, and the server reported that nothing was changed. Screenshot: `claude-po-confirmation-2026-12-10.png`.
