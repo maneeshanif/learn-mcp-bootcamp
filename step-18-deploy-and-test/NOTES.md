@@ -55,7 +55,7 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - [x] No secrets are committed (`.dev.vars.example` only)
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works
 - [x] Tenant isolation: the cross-tenant suites pass (`test/tenancy/`, `test/security.test.ts`)
-- [ ] Release pipeline run end to end with a manual approval (not done)
+- [ ] Release pipeline run end to end with a manual approval (simplified version set up 2026-12-10: tests, manual eval gate, approval, deploy, smoke check; no staging; see "Release pipeline (simplified, 2026-12-10)")
 - [x] Gradual rollout and rollback tried (10% then 100%, then rolled back; see "Gradual rollout and rollback (2026-12-08)")
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
@@ -89,3 +89,16 @@ The new server answers and its sign-in flow works; on 2026-12-10 the Claude and 
 ## Release pipeline status (2026-12-10)
 
 The test job of `.github/workflows/step-18-release.yml` now runs on every push against a throwaway pgvector Postgres in the runner (no secrets) and passes (run 48665225960, green). The staging and production deploy jobs only run once the repository variable `RELEASE_ENABLED` is `true` and the Cloudflare token for the second account, the account ID and a `production` environment with a required reviewer exist, so the end-to-end release with a manual approval is still not done.
+
+## Release pipeline (simplified, 2026-12-10)
+
+`.github/workflows/step-18-release.yml` now has two paths:
+
+- Every push and pull request: typecheck, architecture check and tests against a throwaway pgvector Postgres in the runner (no secrets, no deploy).
+- A manual run (`workflow_dispatch`) or a tag `step-18-release-*`: tests, then a **manual eval gate** (the latest manual eval run must pass at least 75 percent; step 18 serves the same tools as step 17, so it reads step 17's `evals/manual-run-2026-12-10.md`, 19/23), then the `production` job, which waits for my **approval** (GitHub Environment `production` with me as required reviewer), deploys with `npm run deploy:production` to the second Cloudflare account using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, and finishes with a smoke check that `/mcp` answers 401 and publishes its sign-in metadata.
+
+What this simplified version leaves out, compared with the step's design:
+
+- No staging environment in between: it goes from tests straight to the approval and production.
+- No automatic model-in-the-loop eval (no Anthropic API credit): the gate reads a manual run, which is weaker because a person writes that file.
+- No database migrations in CI, so no Neon owner connection string is stored on GitHub: migrations are run by hand before approving.

@@ -1,21 +1,21 @@
-# Release pipeline for step 18 (and the steps that copy it).
-#   every push / PR : typecheck, architecture check, tests (no deploy)
-#   merge to main   : deploy to STAGING, run migrations there, then run the eval script against staging
-#   then            : the "production" job waits for a MANUAL APPROVAL (a GitHub Environment named "production" with required reviewers),
-#                     and only runs when the eval gate passed.
-# Repository secrets (Settings > Secrets and variables > Actions), never in a file:
-#   BETTER_AUTH_SECRET, OWNER_TEST_URL, CONNECTOR_PASSWORD     for the test job (test branch only)
-#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID               a token scoped to Workers, D1, KV, Queues, Hyperdrive (no account-wide admin)
-#   OWNER_STAGING_URL, OWNER_PRODUCTION_URL                   migrations only
-#   ANTHROPIC_API_KEY, STAGING_MCP_TOKEN                      the eval gate (a TEST person in a TEST company)
-# Put the production-only secrets in the "production" Environment so only the approved job can read them.
+# Release pipeline for step 18 (SIMPLIFIED, 2026-12-10; see step-18-deploy-and-test/NOTES.md "Release pipeline").
+#   every push / PR             : typecheck, architecture check, tests against a throwaway Postgres (no secrets, no deploy)
+#   manual run or a tag step-18-release-* :
+#       tests -> manual eval gate (the latest manual eval run must pass >= 75%) -> the "production" job waits for a
+#       MANUAL APPROVAL (GitHub Environment "production" with a required reviewer) -> wrangler deploy to the second
+#       Cloudflare account -> smoke check that /mcp asks for sign-in.
+# What it leaves out compared with the full step 18 design: no staging environment, no automatic model-in-the-loop eval
+# (no Anthropic API credit; the gate reads the manual run instead), and no database migrations in CI (run them by hand first).
+# Repository secrets, never in a file: CLOUDFLARE_API_TOKEN (Workers, D1, KV, Queues, Hyperdrive on the second account), CLOUDFLARE_ACCOUNT_ID.
 name: step-18-release
 on:
   push:
     branches: [main]
     paths: ["step-18-deploy-and-test/**", ".github/workflows/step-18-release.yml"]
+    tags: ["step-18-release-*"]
   pull_request:
     paths: ["step-18-deploy-and-test/**"]
+  workflow_dispatch:
 concurrency:
   group: step-18-release-${{ github.ref }}
   cancel-in-progress: false
@@ -57,46 +57,32 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
-  staging:
+  eval-gate:
     needs: test
-    # Deploys only once the deploy secrets exist: set the repository VARIABLE RELEASE_ENABLED=true (Settings > Secrets and variables > Actions > Variables).
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.RELEASE_ENABLED == 'true'
+    # Only a manual run or a release tag goes past the tests.
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/step-18-release-')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment: staging
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: step-18-deploy-and-test/package-lock.json
-      - run: npm ci
-      - name: Migrate staging (Neon, then D1) BEFORE the new code
+      - name: Manual eval gate (no API credit, so the latest hand-run eval must pass at least 75 percent)
+        # Step 18 serves the same tools as step 17, so the gate reads step 17's latest manual run (step 18 has none of its own yet).
         run: |
-          printf 'OWNER_STAGING_URL=%s\nCONNECTOR_PASSWORD=%s\n' "${{ secrets.OWNER_STAGING_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
-          npm run db:migrate:staging
-          npm run auth:migrate:staging
-          rm -f .dev.vars
-      - name: Deploy to staging
-        run: npm run deploy:staging
-      - name: Eval gate against staging
-        run: |
-          printf 'ANTHROPIC_API_KEY=%s\nSTAGING_MCP_URL=%s\nSTAGING_MCP_TOKEN=%s\n' \
-            "${{ secrets.ANTHROPIC_API_KEY }}" "${{ vars.STAGING_MCP_URL }}" "${{ secrets.STAGING_MCP_TOKEN }}" > .dev.vars
-          npx tsx --env-file=.dev.vars scripts/evals.ts --gate
-          rm -f .dev.vars
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: eval-results
-          path: step-18-deploy-and-test/evals/results-*.md
+          node -e '
+            const fs = require("fs"), dir = "../step-17-testing-and-observability/evals";
+            const files = fs.readdirSync(dir).filter((f) => /^manual-run-.*\.md$/.test(f)).sort();
+            if (!files.length) { console.error("No manual eval run found in " + dir); process.exit(1); }
+            const file = dir + "/" + files.at(-1), rows = fs.readFileSync(file, "utf8").split("\n").filter((l) => /^\| \d+ \|/.test(l));
+            const result = (l) => l.split("|")[5].trim();
+            const pass = rows.filter((l) => /^Pass/.test(result(l))).length;
+            const counted = rows.filter((l) => /^(Pass|Fail|No call)/.test(result(l))).length;
+            const rate = counted ? pass / counted : 0;
+            console.log(file + ": " + pass + "/" + counted + " passed (" + Math.round(rate * 100) + "%)");
+            if (rate < 0.75) { console.error("Below the 75% gate."); process.exit(1); }
+          '
 
   production:
-    needs: staging
+    needs: eval-gate
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # Required reviewers on this Environment are the manual approval. Nothing below runs until a person approves.
@@ -112,13 +98,14 @@ jobs:
           cache: npm
           cache-dependency-path: step-18-deploy-and-test/package-lock.json
       - run: npm ci
-      - name: Migrate production BEFORE the new code (migrations are additive; see RELEASE.md)
-        run: |
-          printf 'OWNER_PRODUCTION_URL=%s\nCONNECTOR_PASSWORD=%s\n' "${{ secrets.OWNER_PRODUCTION_URL }}" "${{ secrets.CONNECTOR_PASSWORD }}" > .dev.vars
-          npm run db:migrate:production
-          npm run auth:migrate:production
-          rm -f .dev.vars
-      - name: Upload the new version (no traffic yet)
-        run: npm run versions:upload:production
-      - name: Deploy (see RELEASE.md for the gradual rollout steps)
+      # Database migrations are NOT run here: they are run by hand before approving (see RELEASE.md), so no Neon owner string is on GitHub.
+      - name: Deploy to production (second Cloudflare account)
         run: npm run deploy:production
+      - name: Smoke check (/mcp must ask for sign-in and publish its sign-in metadata)
+        run: |
+          base=https://learn-mcp-step-18.anees-stockroom.workers.dev
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' $base/mcp)
+          echo "/mcp answered $code"
+          test "$code" = "401"
+          curl -sf $base/.well-known/oauth-protected-resource/mcp | grep -q authorization_servers
+          echo "Smoke check passed."
