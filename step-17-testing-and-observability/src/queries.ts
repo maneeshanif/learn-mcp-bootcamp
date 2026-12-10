@@ -167,12 +167,13 @@ export const SEARCH_PASSAGES_SQL = `
  * embedding yet are skipped by meaning but are still found by words.
  */
 export const FIND_PRODUCTS_BY_MEANING_SQL = `
-  SELECT product_id::text AS product_id, name, price::float8 AS price, description,
-         (1 - (description_embedding <=> $2::vector))::float8 AS similarity,
+  SELECT product_id::text AS product_id, name, price::float8 AS price, coalesce(description, '') AS description,
+         coalesce(1 - (description_embedding <=> $2::vector), 0)::float8 AS similarity,
          to_tsvector('simple', name) @@ plainto_tsquery('simple', $4) AS word_match
     FROM products
-   WHERE org_id = $1 AND description_embedding IS NOT NULL
-   ORDER BY word_match DESC, description_embedding <=> $2::vector
+   WHERE org_id = $1
+     AND (description_embedding IS NOT NULL OR to_tsvector('simple', name) @@ plainto_tsquery('simple', $4))
+   ORDER BY word_match DESC, description_embedding <=> $2::vector NULLS LAST
    LIMIT $3`;
 
 export const COUNT_DOCUMENTS_SQL = `SELECT count(*)::int AS n FROM policy_documents WHERE org_id = $1 AND document_id <> $2`;

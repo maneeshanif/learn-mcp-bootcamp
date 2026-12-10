@@ -154,6 +154,19 @@ describe("find_products", () => {
     expect(products[0]).toMatchObject({ name: "Ghee 1kg", name_match: true });
   });
 
+  it("still finds a product by its name when its description was never embedded (regression, 2026-12-10)", async () => {
+    // On the live step 17 branch no product had an embedding, and the old query skipped them all, so "rice" and "tea" found nothing.
+    await ownerAs(standard.orgId, (db) => db.query("UPDATE products SET description_embedding = NULL WHERE org_id = $1 AND name = 'Tea Leaves 900g'", [standard.orgId]));
+    try {
+      const result = await callTool(standard.token, "find_products", { need: "tea leaves" });
+      expect(result.isError).toBeFalsy();
+      const products = result.structuredContent!.products as { name: string; name_match: boolean; similarity: number }[];
+      expect(products[0]).toMatchObject({ name: "Tea Leaves 900g", name_match: true, similarity: 0 });
+    } finally {
+      await load(standard.orgId, "standard", ownerAs);
+    }
+  });
+
   it("works the same on the dedicated database, and abstains when nothing fits", async () => {
     const found = await callTool(acme.token, "find_products", { need: "a cold fruit drink" });
     expect((found.structuredContent!.products as { name: string }[]).map((p) => p.name)).toContain("Mango Juice 1L");

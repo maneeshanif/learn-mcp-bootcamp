@@ -48,7 +48,7 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 - [x] The server is deployed to my own Cloudflare account and the `/mcp` URL works
 - [x] Tenant isolation: the cross-tenant suites pass (`test/tenancy/`, `test/security.test.ts`)
 - [x] Architecture check passes (`npm run check:architecture`)
-- [x] Evals run and results saved (by hand in claude.ai on 2026-12-10, 18 of 23 recorded passed; see `evals/manual-run-2026-12-10.md`)
+- [x] Evals run and results saved (by hand in claude.ai on 2026-12-10, 18 of 23 passed on the first run, 19 after the search fix; see `evals/manual-run-2026-12-10.md`)
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
@@ -72,3 +72,5 @@ Re-tested on 2026-12-10 after the move: `get_sales_summary` returned real data (
 ## CI (2026-12-10)
 
 The GitHub Actions workflow `.github/workflows/step-17-ci.yml` now runs the architecture check, typecheck and all tests on every push against a throwaway pgvector Postgres started inside the runner, so it needs no secrets and never touches Neon. Run 48665226051 passed (green).
+
+Search fix (2026-12-10, evening): `find_products` skipped every product without an embedding, and none had one on the live branch. Fixed the query (name words still match), added a regression test, backfilled the embeddings with `npm run embed`, deployed, and re-ran eval prompts 6 and 12 in claude.ai: both pass.

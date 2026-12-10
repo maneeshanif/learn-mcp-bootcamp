@@ -16,13 +16,13 @@ How I ran it:
 | 3 | Break down sales by product | `get_sales_summary` | `get_sales_summary` (by product) | Pass | |
 | 4 | Which customers bought the most? | `get_sales_summary` | `answer_business_question` (best_customers) | Fail | Right answer, but through the fixed-question tool, not the summary |
 | 5 | List the 10 biggest orders | `list_orders` | `answer_business_question` (average_order_value), then `list_orders` | Pass | Took a detour first |
-| 6 | Do we have any rice products? | `find_products` | `find_products` ("rice") | Pass | Tool right, but it found **nothing**, although "Basmati Rice 5kg" sells. Follow-up |
+| 6 | Do we have any rice products? | `find_products` | `find_products` ("rice") | Pass | First run found nothing (bug, see below). Re-run after the fix: found Basmati Rice 5kg |
 | 7 | What is our returns policy? | `search_sales_policy` | `search_sales_policy` | Pass | Abstained: this company has no policy document |
 | 8 | Discount policy for large orders | `search_sales_policy` | `search_sales_policy` | Pass | Abstained, same reason |
 | 9 | Record an order for Acme: 5 bags of basmati | `create_order` | not run | Skipped | Would create a real order |
 | 10 | Open the order form | `show_order_form` | `show_order_form` | Pass | |
 | 11 | Start a draft order for Bolt Traders | `add_to_draft` | `add_to_draft` | Pass | |
-| 12 | Add 3 tea boxes to my draft | `add_to_draft` | `find_products` twice (no match), then `view_draft` | Fail | Product search found no tea product (the catalogue has "Tea Leaves 900g"), so nothing was added. Same cause as 6 |
+| 12 | Add 3 tea boxes to my draft | `add_to_draft` | first run: `find_products` twice (no match), then `view_draft`. Re-run after the fix: `find_products`, then `add_to_draft` | Pass on re-run | First run failed because of the search bug; the re-run added 3 x Green Tea 100 bags and asked whether Tea Leaves 900g was meant |
 | 13 | What is in my draft order? | `view_draft` | `view_draft` | Pass | |
 | 14 | Submit my draft | `submit_draft` | not run | Skipped | Would create a real order |
 | 15 | Import these orders from a CSV | `bulk_import_orders` | none: asked for the CSV and showed the format | No call | Reasonable: no CSV was given |
@@ -45,7 +45,8 @@ How I ran it:
 ## Result
 
 - Recorded 23 of 30 prompts (5 skipped to protect live data, 2 not recorded).
-- **18 passed, 3 failed (4, 12, 18), 2 reasonable no-calls (15, 19).** Pass rate 18/23 = 78%.
+- First run: **18 passed, 3 failed (4, 12, 18), 2 reasonable no-calls (15, 19)**, 18/23 = 78%.
+- After the search fix (same day): prompt 12 passes, so **19 passed, 2 failed (4, 18)**, 19/23 = 83%.
 
 ## What failed and what I will do about it
 
@@ -53,3 +54,12 @@ How I ran it:
 2. **Prompt 4.** "Which customers bought the most?" went to `answer_business_question` (best_customers) instead of `get_sales_summary` by customer. Next: either accept both in the eval, or make the two descriptions say which one to use for a ranking.
 3. **Prompt 18.** "Is my report done yet?" used `get_report_status` rather than `get_task`. The eval should accept either, since both are correct for a sales report.
 4. **Not run yet:** 29 and 30, and the five write prompts, which need a throwaway company so the run can't change real data.
+
+## Fix applied (2026-12-10, evening)
+
+Cause of 6 and 12: no product on the live step 17 branch had a description embedding, and the search query only looked at products that had one, so nothing was ever found, not even by name. Two fixes:
+
+- Code: `FIND_PRODUCTS_BY_MEANING_SQL` now also returns a product with no embedding when the words of its name match (what its comment already promised), and a regression test in `test/search.test.ts` checks this.
+- Data: `npm run embed -- <star 17 company> standard deploy` embedded the 12 product descriptions and loaded the sample policy documents for that company.
+
+Deployed the same evening; prompts 6 and 12 were re-run in claude.ai and passed.
