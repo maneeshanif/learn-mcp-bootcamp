@@ -55,7 +55,7 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - [x] No secrets are committed (`.dev.vars.example` only)
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works
 - [x] Tenant isolation: the cross-tenant suites pass (`test/tenancy/`, `test/security.test.ts`)
-- [ ] Release pipeline run end to end with a manual approval (simplified version set up 2026-12-10: tests, manual eval gate, approval, deploy, smoke check; no staging; see "Release pipeline (simplified, 2026-12-10)")
+- [x] Release pipeline run end to end with a manual approval (simplified: no staging, manual eval gate; run 48673777826 on 2026-12-10, approved by me, deployed and smoke-checked; see "Release pipeline (simplified, 2026-12-10)")
 - [x] Gradual rollout and rollback tried (10% then 100%, then rolled back; see "Gradual rollout and rollback (2026-12-08)")
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
@@ -102,3 +102,5 @@ What this simplified version leaves out, compared with the step's design:
 - No staging environment in between: it goes from tests straight to the approval and production.
 - No automatic model-in-the-loop eval (no Anthropic API credit): the gate reads a manual run, which is weaker because a person writes that file.
 - No database migrations in CI, so no Neon owner connection string is stored on GitHub: migrations are run by hand before approving.
+
+First release through it: run 48673777826 (manual run, 2026-12-10). Tests passed, the eval gate passed (19/23), I approved the `production` deployment on GitHub, the deploy to the second account succeeded, and the smoke check passed.
