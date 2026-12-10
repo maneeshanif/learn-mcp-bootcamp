@@ -58,7 +58,7 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - [x] No secrets are committed (`.dev.vars.example` only; Stripe keys are Wrangler secrets)
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works
 - [x] Tenant isolation: plans, usage and the Stripe webhook are per company; the cross-tenant suites pass
-- [ ] A Stripe test checkout completed end to end (not done)
+- [x] A Stripe test checkout completed end to end (2026-12-10; see "Stripe test checkout (2026-12-10)" and `stripe-checkout.png`)
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
@@ -66,3 +66,11 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - [x] Reflection (draft, to be reworded in my own words): see below
 - [x] Tagged `step-20-done` and pushed
 - [ ] Submitted once through the form (not done)
+
+## Stripe test checkout (2026-12-10)
+
+- Before: `get_my_plan` returned Free (100 units a month, no background work).
+- `upgrade_plan` with `pro` returned a Stripe Checkout link for a test-mode session (`cs_test_…`); the page showed **Sandbox**.
+- I paid on Stripe's page (not in the chat) with Stripe's test card 4242 4242 4242 4242, expiry 12/34, CVC 123. Screenshot: `stripe-checkout.png` (the Subscribe button turning into the green tick).
+- After: `get_my_plan` returned **Pro, status active**, limit 5,000 units, background work on. The plan changed only through the signed webhook, as designed: the tool itself never changes the plan.
+- What I learned: the chat never sees card details; the server trusts only Stripe's signed event, so a user who closes the page before paying stays on Free.
