@@ -1,3 +1,4 @@
+import type { CallToolResult, ServerContext } from "@modelcontextprotocol/server";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { registerAppTool } from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
@@ -6,6 +7,7 @@ import type { Tenant } from "./tenant";
 import type { Limiter } from "./rate-limit";
 import { markUntrusted } from "./untrusted";
 import { WIDGETS } from "./widgets";
+import { confirmationFields, requireConfirmation, type ConfirmationCodec } from "./confirm";
 import {
   ADD_STOCK_SQL, EXPIRING_BATCHES_SQL, FIND_SUPPLIER_SQL, INSERT_BATCH_SQL, GET_PO_SQL, INSERT_PO_LINES_SQL, INSERT_PO_SQL, INVENTORY_KPIS_SQL, LIST_POS_SQL, LIST_STOCK_SQL,
   LIST_SUPPLIERS_SQL, LOCK_OPEN_PO_SQL, MARK_PO_RECEIVED_SQL, PO_DETAIL_LINES_SQL, PO_LINES_SQL, PO_PRODUCTS_BY_NAME_SQL, REORDER_CANDIDATES_SQL, SUPPLIER_PRODUCTS_SQL,
@@ -88,6 +90,8 @@ export function registerInventoryTools(
   identity: Tenant,
   { toolError, safely }: Helpers,
   limiter?: Limiter,
+  // Step 21 follow-up: a purchase order commits the company to pay a supplier, so it is confirmed first (the step 16 pattern).
+  codec?: ConfirmationCodec,
 ): void {
   registerAppTool(
     server,
@@ -268,6 +272,8 @@ export function registerInventoryTools(
       inputSchema: z.object({ supplier: z.string().trim().min(1).max(120).optional().describe("Only this supplier's items (exact name). Default: all suppliers.") }),
       outputSchema: z.object({
         can_order: z.boolean().describe("True when the caller is a manager and may place the order."),
+        filter_supplier: z.string().nullable().describe("The supplier the form was filtered to, or null for all suppliers."),
+        low_elsewhere: z.array(z.object({ supplier: z.string(), count: z.number() })).describe("Low items left out by the supplier filter, per supplier."),
         suppliers: z.array(z.object({
           supplier: z.string(),
           items: z.array(z.object({ product: z.string(), on_hand: z.number(), reorder_point: z.number(), suggested_qty: z.number(), unit_cost: z.number() })),
@@ -282,8 +288,13 @@ export function registerInventoryTools(
           (await c.query<{ product: string; supplier: string; on_hand: number; reorder_point: number; reorder_qty: number; unit_cost: number }>(REORDER_CANDIDATES_SQL, [identity.orgId, 100])).rows,
         );
         const groups = new Map<string, { supplier: string; items: { product: string; on_hand: number; reorder_point: number; suggested_qty: number; unit_cost: number }[] }>();
+        // Low items from other suppliers that the filter leaves out, so an empty form can say why it is empty.
+        const elsewhere = new Map<string, number>();
         for (const r of rows) {
-          if (supplier && r.supplier.toLowerCase() !== supplier.toLowerCase()) continue;
+          if (supplier && r.supplier.toLowerCase() !== supplier.toLowerCase()) {
+            elsewhere.set(r.supplier, (elsewhere.get(r.supplier) ?? 0) + 1);
+            continue;
+          }
           const g = groups.get(r.supplier) ?? { supplier: r.supplier, items: [] };
           // Suggest the reorder quantity, or at least enough to get back above the reorder point.
           g.items.push({ product: r.product, on_hand: r.on_hand, reorder_point: r.reorder_point, suggested_qty: Math.max(r.reorder_qty, r.reorder_point - r.on_hand + 1, 1), unit_cost: r.unit_cost });
@@ -296,8 +307,12 @@ export function registerInventoryTools(
               `Suggested reorder, ${suppliers.length} supplier(s)${canOrder ? "" : " (a manager must place the order)"}:`,
               ...suppliers.flatMap((g) => [`${g.supplier}:`, ...g.items.map((i) => `- ${i.product}: ${i.on_hand} on hand, reorder at ${i.reorder_point}, suggest ${i.suggested_qty} at ${i.unit_cost}`)]),
             ].join("\n")
-          : supplier ? `Nothing from "${supplier}" is at or below its reorder point.` : "Nothing is at or below its reorder point, so there is nothing to reorder.";
-        return { content: [{ type: "text" as const, text: markUntrusted(text) }], structuredContent: { can_order: canOrder, suppliers } };
+          : supplier
+            ? `Nothing from "${supplier}" is at or below its reorder point.` +
+              (elsewhere.size ? ` Other suppliers have low items: ${[...elsewhere].map(([s, n]) => `${s} (${n})`).join(", ")}. Open the form without a supplier to see them.` : " No other item is low either.")
+            : "Nothing is at or below its reorder point, so there is nothing to reorder.";
+        const low_elsewhere = [...elsewhere].map(([s, count]) => ({ supplier: s, count }));
+        return { content: [{ type: "text" as const, text: markUntrusted(text) }], structuredContent: { can_order: canOrder, suppliers, filter_supplier: supplier ?? null, low_elsewhere } };
       }),
   );
 
@@ -322,6 +337,23 @@ export function registerInventoryTools(
     },
   );
 
+  type PoArgs = { supplier: string; items: { product: string; quantity: number }[] };
+  const managerOnly = (): ReturnType<typeof toolError> | undefined =>
+    identity.role !== "admin" ? toolError("Only a manager (company admin) can place purchase orders. Ask a manager, or ask them to change your role.") : undefined;
+  // Without a codec (unit wiring only) the order is placed directly; the deployed server always passes one.
+  // registerAppTool's callback type only names a normal tool result; the SDK passes the input_required result through unchanged,
+  // so the wrapper is cast to that callback type (the same wrapper is used with server.registerTool in steps 16 and 20).
+  const confirmPurchaseOrder = (handler: (args: PoArgs) => Promise<unknown>) =>
+    (codec
+      ? requireConfirmation<PoArgs>({ codec, identity, toolError }, {
+          tool: "create_purchase_order",
+          precheck: () => managerOnly(),
+          summary: ({ supplier, items }) =>
+            `This will place a purchase order with ${supplier} for: ${items.map((i) => `${i.quantity} x ${i.product}`).join(", ")}. The supplier will be asked to deliver it and the company to pay for it.`,
+          word: () => "order",
+        }, (args) => handler(args))
+      : async (args: PoArgs) => managerOnly() ?? handler(args)) as unknown as (args: PoArgs & { confirmation_token?: string; confirm_word?: string }, ctx: ServerContext) => Promise<CallToolResult>;
+
   registerAppTool(
     server,
     "create_purchase_order",
@@ -330,17 +362,20 @@ export function registerInventoryTools(
       description:
         "Place a purchase order with ONE supplier for products that supplier provides. Managers only. Costs are copied from the catalog today. " +
         "Use exact supplier and product names (list_suppliers and list_stock show them). Creates a new order each call, so do not retry blindly: " +
-        "check list_purchase_orders first. The result opens the PURCHASE-ORDER CARD. If the user has not said quantities, open show_reorder_form instead.",
+        "check list_purchase_orders first. The user must confirm the order (they type 'order'): a client that can show a form asks them; otherwise the " +
+        "first call returns confirmation_required and a confirmation_token, and you call again with the same arguments plus the token and confirm_word " +
+        "set to what the user typed. The result opens the PURCHASE-ORDER CARD. If the user has not said quantities, open show_reorder_form instead.",
       inputSchema: z.object({
         supplier: z.string().trim().min(1).max(120).describe("The supplier's exact name."),
         items: z.array(z.object({ product: z.string().trim().min(1).max(120), quantity: z.number().int().min(1).max(100000) })).min(1).max(30),
+        ...confirmationFields,
       }),
-      outputSchema: PoCardSchema,
+      // Either the placed order, or (first call without a form) the confirmation request.
+      outputSchema: PoCardSchema.partial().extend({ confirmation_required: z.boolean().optional(), confirm_word_hint: z.string().optional(), confirmation_token: z.string().optional() }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
       _meta: { ui: { resourceUri: WIDGETS.poCard.uri } },
     },
-    async ({ supplier, items }) => {
-      if (identity.role !== "admin") return toolError("Only a manager (company admin) can place purchase orders. Ask a manager, or ask them to change your role.");
+    confirmPurchaseOrder(async ({ supplier, items }: PoArgs) => {
       const names = items.map((i) => i.product.toLowerCase());
       if (new Set(names).size !== names.length) return toolError("A product appears on more than one line. Combine the quantities into one line per product.");
       const limited = await limiter?.("create_purchase_order");
@@ -366,7 +401,7 @@ export function registerInventoryTools(
         if (error instanceof InventoryProblem) return toolError(`${error.message} Nothing was saved.`);
         return safely("create the purchase order", async () => { throw error; });
       }
-    },
+    }),
   );
 
   registerAppTool(

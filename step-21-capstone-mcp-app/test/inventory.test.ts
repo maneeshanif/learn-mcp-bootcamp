@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { UNTRUSTED_NOTE } from "../src/untrusted";
-import { addMember, callTool, ownerAs, persona, seedCompany, textOf, tokenFor, type Persona } from "./helpers";
+import { addMember, callTool, confirmed, ownerAs, persona, seedCompany, textOf, tokenFor, type Persona } from "./helpers";
 
 // Stockroom Inventory (step 21) against the real Neon test branch: the role check, the purchase-order card, the
 // once-only receive, the reorder form and the injection guard on supplier text (SECURITY.md rows 13 to 16).
@@ -69,8 +69,35 @@ describe("Stockroom Inventory tools (real Neon test branch)", () => {
     expect(data.suppliers[0]!.items.every((i) => i.suggested_qty === 40)).toBe(true);
   });
 
+  it("a reorder form filtered to a supplier with nothing low says which suppliers DO have low items (eval run 2026-12-10)", async () => {
+    const result = await callTool(manager.token, "show_reorder_form", { supplier: "Nobody Trading Ltd" });
+    expect(result.isError).toBeFalsy();
+    const data = result.structuredContent as { suppliers: unknown[]; filter_supplier: string | null; low_elsewhere: { supplier: string; count: number }[] };
+    expect(data.suppliers).toHaveLength(0);
+    expect(data.filter_supplier).toBe("Nobody Trading Ltd");
+    expect(data.low_elsewhere).toEqual([{ supplier: inv.supplier, count: inv.products.length }]);
+    expect(textOf(result)).toMatch(/Other suppliers have low items/);
+  });
+
+  it("asks for confirmation before placing a purchase order, and a wrong word or another user's token places nothing (eval run 2026-12-10)", async () => {
+    const args = { supplier: inv.supplier, items: [{ product: inv.products[0]!, quantity: 3 }] };
+    const count = async () =>
+      (await ownerAs(manager.orgId, (db) => db.query("SELECT count(*)::int AS n FROM purchase_orders WHERE org_id = $1", [manager.orgId]))).rows[0].n as number;
+    const before = await count();
+    const first = await callTool(manager.token, "create_purchase_order", args);
+    expect(first.isError).toBeFalsy();
+    expect(first.structuredContent).toMatchObject({ confirmation_required: true, confirm_word_hint: "order" });
+    expect(textOf(first)).toMatch(/NOTHING HAS BEEN CHANGED YET/);
+    const token = first.structuredContent!.confirmation_token as string;
+    const wrongWord = await callTool(manager.token, "create_purchase_order", { ...args, confirmation_token: token, confirm_word: "yes" });
+    expect(wrongWord.isError).toBe(true);
+    const otherArgs = await callTool(manager.token, "create_purchase_order", { ...args, items: [{ product: inv.products[0]!, quantity: 9999 }], confirmation_token: token, confirm_word: "order" });
+    expect(otherArgs.isError).toBe(true);
+    expect(await count()).toBe(before);
+  });
+
   it("places an order as a manager and returns the purchase-order card; another company cannot read it (rows 13 and 14)", async () => {
-    const created = await callTool(manager.token, "create_purchase_order", { supplier: inv.supplier, items: [{ product: inv.products[0]!, quantity: 7 }] });
+    const created = await confirmed(manager.token, "create_purchase_order", { supplier: inv.supplier, items: [{ product: inv.products[0]!, quantity: 7 }] }, "order");
     expect(created.isError).toBeFalsy();
     const po = created.structuredContent as { po_ref: string; status: string; lines: { product: string; quantity: number }[] };
     expect(po.status).toBe("open");
@@ -85,7 +112,7 @@ describe("Stockroom Inventory tools (real Neon test branch)", () => {
 
   it("adds a delivery to stock exactly once when it is received twice at the same moment (row 15)", async () => {
     const product = inv.products[1]!;
-    const created = await callTool(manager.token, "create_purchase_order", { supplier: inv.supplier, items: [{ product, quantity: 25 }] });
+    const created = await confirmed(manager.token, "create_purchase_order", { supplier: inv.supplier, items: [{ product, quantity: 25 }] }, "order");
     const ref = (created.structuredContent as { po_ref: string }).po_ref;
     const before = await onHand(manager.orgId, product);
     const [a, b] = await Promise.all([

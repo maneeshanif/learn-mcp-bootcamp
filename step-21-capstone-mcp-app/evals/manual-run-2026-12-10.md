@@ -48,3 +48,9 @@ How I ran it:
 2. **Prompt 11 (passed, but the answer was confusing).** The reorder form filtered by supplier showed "Nothing to reorder" while 5 items are low. Next: when a supplier filter leaves nothing, the form should say "no low items from this supplier" and name the suppliers that do have low items.
 3. **Prompt 13 (passed, but no confirmation).** `create_purchase_order` created a real open PO straight away. Next: decide with the client whether creating a PO needs a confirmation like the step 16 destructive tools.
 4. **Prompts 15 and 16.** The PO numbers in the prompt file don't exist in the live demo data. Next: update the prompt file to real PO numbers (a test-data fix, not a tool fix).
+
+## Fixes made after this run (2026-12-10, evening)
+
+- **Finding 3 (no confirmation):** `create_purchase_order` now asks the person to type "order" before it places anything (the step 16 pattern: a form where the client supports it, otherwise a sealed confirmation_token bound to this company, user and these exact arguments, valid for 5 minutes). The reorder form shows the same "type order to confirm" step. Tests: a first call places nothing, a wrong word or changed arguments are refused.
+- **Finding 2 (confusing empty form):** a reorder form filtered to one supplier now says that none of the low items come from that supplier and names the suppliers that do have low items (`low_elsewhere`). Test added.
+- These changes are in the code and the test suite. They are **not deployed to production yet** (the owner decides when), and prompts 11 and 13 have not been re-run against them.

@@ -1,3 +1,4 @@
+import type { ConfirmationCodec } from "./confirm";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { forTenant, type TenantDatabase } from "./db";
@@ -84,6 +85,7 @@ export function registerTools(
   // Step 11: the per-user rate limit for write tools, backed by the caller's UserState Durable Object.
   limiter?: Limiter,
   relay?: Relay,
+  codec?: ConfirmationCodec,
 ): void {
   // Every business query runs through forTenant: one transaction, the company set from the verified token.
   server.registerTool(
@@ -300,7 +302,7 @@ export function registerTools(
   // Step 19: the dashboard tools (KPI cards and the one-screen dashboard).
   registerDashboardTools(server, tenant, identity, { toolError, safely });
   // Step 21: Stockroom Inventory core tools (stock, suppliers, purchase orders).
-  registerInventoryTools(server, tenant, identity, { toolError, safely }, limiter);
+  registerInventoryTools(server, tenant, identity, { toolError, safely }, limiter, codec);
 
   server.registerTool(
     "list_company_members",

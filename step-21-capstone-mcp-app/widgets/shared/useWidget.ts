@@ -26,6 +26,12 @@ export function useWidget<T>(name: string, parse: (structured: unknown) => T | n
           setFailure(first && "text" in first ? first.text : "The tool reported an error.");
           return;
         }
+        // A tool that needs the person to confirm first (step 16 pattern) returns no data yet: say so instead of loading forever.
+        const asked = result.structuredContent as { confirmation_required?: boolean; confirm_word_hint?: string } | undefined;
+        if (asked?.confirmation_required) {
+          setFailure(`Nothing has been done yet. Confirm in the chat by typing "${asked.confirm_word_hint ?? "yes"}".`);
+          return;
+        }
         setFailure(null);
         setData(parse(result.structuredContent));
       };

@@ -84,7 +84,7 @@ const createServer: McpServerFactory = (ctx) => {
   // The sales tools reach Neon through Hyperdrive, as the least-privilege connector role.
   // Step 15: events are written to an outbox in the order's own transaction; this relay publishes them to a queue afterwards.
   const relay = relayFor(database, tenant, env.EVENTS_QUEUE);
-  registerTools(server, database, tenant, env.AUTH_DB, limiter, relay);
+  registerTools(server, database, tenant, env.AUTH_DB, limiter, relay, codec);
   // The draft order (step 11): built over several messages in the caller's UserState object, saved in Neon by submit_draft.
   registerDraftTools(server, { database, identity: tenant, state, limiter, relay, codec }, { toolError, safely });
   // Search by meaning (step 8): policy passages and product descriptions, in the same database under the same row-level security.

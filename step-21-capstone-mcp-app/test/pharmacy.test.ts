@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { UNTRUSTED_NOTE } from "../src/untrusted";
 import { seedPharmacy } from "../scripts/seed-pharmacy-lib";
-import { addMember, callTool, ownerAs, persona, textOf, tokenFor, type Persona } from "./helpers";
+import { addMember, callTool, confirmed, ownerAs, persona, textOf, tokenFor, type Persona } from "./helpers";
 
 // The pharmacy client (CLIENT.md): the sample medical store, batches with expiry dates, list_expiring_stock and receiving a
 // delivery with batch numbers, against the real Postgres test branch. Also checks one company never sees another's batches.
@@ -67,7 +67,7 @@ describe("Pharmacy: batches and expiry (real Postgres test branch)", () => {
   });
 
   it("records the batch and expiry date when a delivery is received", async () => {
-    const created = await callTool(store.token, "create_purchase_order", { supplier: INDUS, items: [{ product: OMEPRAZOLE, quantity: 60 }] });
+    const created = await confirmed(store.token, "create_purchase_order", { supplier: INDUS, items: [{ product: OMEPRAZOLE, quantity: 60 }] }, "order");
     expect(created.isError).toBeFalsy();
     const ref = (created.structuredContent as { po_ref: string }).po_ref;
     const before = await onHand(store.orgId, OMEPRAZOLE);
@@ -86,7 +86,7 @@ describe("Pharmacy: batches and expiry (real Postgres test branch)", () => {
   });
 
   it("refuses an expired delivery and receives nothing", async () => {
-    const created = await callTool(store.token, "create_purchase_order", { supplier: INDUS, items: [{ product: OMEPRAZOLE, quantity: 10 }] });
+    const created = await confirmed(store.token, "create_purchase_order", { supplier: INDUS, items: [{ product: OMEPRAZOLE, quantity: 10 }] }, "order");
     const ref = (created.structuredContent as { po_ref: string }).po_ref;
     const before = await onHand(store.orgId, OMEPRAZOLE);
     const result = await callTool(store.token, "receive_purchase_order", { po_ref: ref, batches: [{ product: OMEPRAZOLE, batch_no: "OLD-1", expiry_date: isoInDays(-3) }] });
@@ -97,7 +97,7 @@ describe("Pharmacy: batches and expiry (real Postgres test branch)", () => {
   });
 
   it("rolls the whole delivery back when a batch names a product that is not on the order", async () => {
-    const created = await callTool(store.token, "create_purchase_order", { supplier: INDUS, items: [{ product: OMEPRAZOLE, quantity: 10 }] });
+    const created = await confirmed(store.token, "create_purchase_order", { supplier: INDUS, items: [{ product: OMEPRAZOLE, quantity: 10 }] }, "order");
     const ref = (created.structuredContent as { po_ref: string }).po_ref;
     const before = await onHand(store.orgId, OMEPRAZOLE);
     const result = await callTool(store.token, "receive_purchase_order", { po_ref: ref, batches: [{ product: "Paracetamol syrup 120ml", batch_no: "X-1", expiry_date: isoInDays(200) }] });

@@ -7,7 +7,7 @@ import { rupees, textOfResult, useWidget } from "../shared/useWidget";
 
 type Item = { product: string; on_hand: number; reorder_point: number; suggested_qty: number; unit_cost: number };
 type Group = { supplier: string; items: Item[] };
-type Data = { can_order: boolean; suppliers: Group[] };
+type Data = { can_order: boolean; suppliers: Group[]; filter_supplier?: string | null; low_elsewhere?: { supplier: string; count: number }[] };
 type Placed = { po_ref: string; supplier: string; total: number };
 
 const parse = (value: unknown): Data | null => {
@@ -26,6 +26,9 @@ function ReorderForm() {
   const [busy, setBusy] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [placed, setPlaced] = useState<Placed[]>([]);
+  // The server asks for confirmation before a purchase order is placed (the person types "order"). Held here until they do.
+  const [pending, setPending] = useState<{ supplier: string; items: { product: string; quantity: number }[]; token: string; word: string } | null>(null);
+  const [typed, setTyped] = useState("");
 
   useEffect(() => {
     if (!data) return;
@@ -34,9 +37,9 @@ function ReorderForm() {
     setQty(start);
   }, [data]);
 
-  async function place(group: Group) {
+  async function place(group: Group, confirmation?: { token: string; word: string }) {
     if (!app || busy) return;
-    const items = group.items
+    const items = confirmation && pending ? pending.items : group.items
       .map((i) => ({ product: i.product, quantity: qty[`${group.supplier}|${i.product}`] ?? 0 }))
       .filter((i) => Number.isInteger(i.quantity) && i.quantity > 0);
     if (items.length === 0) {
@@ -46,7 +49,17 @@ function ReorderForm() {
     setBusy(group.supplier);
     setProblem(null);
     try {
-      const result = await app.callServerTool({ name: "create_purchase_order", arguments: { supplier: group.supplier, items } });
+      const args = confirmation
+        ? { supplier: group.supplier, items, confirmation_token: confirmation.token, confirm_word: confirmation.word }
+        : { supplier: group.supplier, items };
+      const result = await app.callServerTool({ name: "create_purchase_order", arguments: args });
+      const asked = result.structuredContent as { confirmation_required?: boolean; confirmation_token?: string; confirm_word_hint?: string } | undefined;
+      if (!result.isError && asked?.confirmation_required && asked.confirmation_token) {
+        setPending({ supplier: group.supplier, items, token: asked.confirmation_token, word: asked.confirm_word_hint ?? "order" });
+        setTyped("");
+        return;
+      }
+      setPending(null);
       const po = result.structuredContent as Placed | undefined;
       if (result.isError || !po?.po_ref) {
         setProblem(textOfResult(result) || "The purchase order was not placed.");
@@ -67,13 +80,25 @@ function ReorderForm() {
   if (failure) return <ErrorCard text={failure} />;
   if (!data) return <LoadingCard label="Loading the reorder form" lines={5} />;
 
-  if (data.suppliers.length === 0)
+  if (data.suppliers.length === 0) {
+    const elsewhere = data.low_elsewhere ?? [];
+    // Filtered to one supplier: say that THIS supplier has nothing low, and name the suppliers that do.
+    if (data.filter_supplier)
+      return (
+        <div className="card empty">
+          <strong>Nothing to reorder from {data.filter_supplier}</strong>
+          {elsewhere.length
+            ? `None of the low items come from ${data.filter_supplier}. Low items from other suppliers: ${elsewhere.map((e) => `${e.supplier} (${e.count})`).join(", ")}.`
+            : "No item is at or below its reorder point."}
+        </div>
+      );
     return (
       <div className="card empty">
         <strong>Nothing to reorder</strong>
         Every item is above its reorder point.
       </div>
     );
+  }
 
   return (
     <div className="card">
@@ -136,10 +161,26 @@ function ReorderForm() {
               ) : (
                 <>
                   <span className="muted">Estimated total {rupees(total)}</span>
-                  <button type="button" className="btn primary" disabled={!data.can_order || busy !== null || total <= 0} onClick={() => place(g)}>
-                    {busy === g.supplier ? <span className="spinner" aria-hidden="true" /> : null}
-                    {busy === g.supplier ? "Placing…" : `Place order with ${g.supplier}`}
-                  </button>
+                  {pending && pending.supplier === g.supplier ? (
+                    <span className="confirm">
+                      <label>
+                        Type <strong>{pending.word}</strong> to confirm{" "}
+                        <input aria-label={`Type ${pending.word} to confirm`} value={typed} onChange={(e) => setTyped(e.target.value)} />
+                      </label>
+                      <button type="button" className="btn primary" disabled={busy !== null || typed.trim() !== pending.word} onClick={() => place(g, { token: pending.token, word: typed })}>
+                        {busy === g.supplier ? <span className="spinner" aria-hidden="true" /> : null}
+                        Confirm order
+                      </button>
+                      <button type="button" className="btn" disabled={busy !== null} onClick={() => setPending(null)}>
+                        Cancel
+                      </button>
+                    </span>
+                  ) : (
+                    <button type="button" className="btn primary" disabled={!data.can_order || busy !== null || total <= 0} onClick={() => place(g)}>
+                      {busy === g.supplier ? <span className="spinner" aria-hidden="true" /> : null}
+                      {busy === g.supplier ? "Placing…" : `Place order with ${g.supplier}`}
+                    </button>
+                  )}
                 </>
               )}
             </div>

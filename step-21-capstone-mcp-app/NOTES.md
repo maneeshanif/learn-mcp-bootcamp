@@ -203,3 +203,5 @@ _To write yourself after reading [Sell the work, not the software](https://agent
 ## Evals (2026-12-10)
 
 `npm run evals:inventory` needs an Anthropic API key, which I don't have, so I ran the 25 inventory prompts by hand in claude.ai against the live server (the zero-cost route). I ran 22 (three would have changed live stock or created more purchase orders): 20 passed, 2 were blocked before any tool call by a skill-file permission prompt, and none picked a wrong tool. Results, and what I will change, are in `evals/manual-run-2026-12-10.md`. The run created one real purchase order in the demo data (PO-20261210-300BA7), which showed that `create_purchase_order` has no confirmation step.
+
+Fixes after the eval (2026-12-10, evening, not deployed yet): `create_purchase_order` now needs the person to type "order" (step 16 confirmation pattern, also in the reorder form), and a supplier-filtered reorder form names the suppliers that do have low items. Tests cover both. See `evals/manual-run-2026-12-10.md`.
