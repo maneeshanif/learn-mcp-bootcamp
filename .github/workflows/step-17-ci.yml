@@ -18,12 +18,14 @@ jobs:
         image: pgvector/pgvector:pg17
         env:
           POSTGRES_PASSWORD: test
+          # Same database name as a Neon branch: the tenancy tests check that company A is served from "neondb".
+          POSTGRES_DB: neondb
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       # Test-only values for the throwaway database above (not secrets).
-      OWNER_TEST_URL: postgres://postgres:test@localhost:5432/postgres
+      OWNER_TEST_URL: postgres://postgres:test@localhost:5432/neondb
       CONNECTOR_PASSWORD: ci-only-connector-password
     defaults:
       run:
