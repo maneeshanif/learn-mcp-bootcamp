@@ -23,8 +23,8 @@ Only what he actually said or did. A blank stays a blank; nothing here is guesse
 | Screens he saw in the demo | The stock counts (stock table) and the inventory dashboard |
 | His reaction, in his own words | "Top notch, munna" (as I remember it from the talk; not a recording) |
 | Would he use it? | Yes, he agreed to try it: I gave it to him free for two months as a trial |
-| Would he pay, and how much per month? | Price discussed: Rs 3,000 per month after the free two-month trial. Whether he agreed to pay it: [FILL IN, to confirm] |
-| What he asked to change or add | Add it in **WhatsApp** (details to confirm) |
+| Would he pay, and how much per month? | Not agreed yet. After the free two-month trial I will ask him for **Rs 1,000 per month** (I first thought of Rs 3,000 but chose a price a small store can say yes to). [FILL IN his answer] |
+| What he asked to change or add | "Instead of Claude, add this in my WhatsApp too": he wants to use it from WhatsApp |
 | How he uses it during the trial | [FILL IN: on my laptop when I visit / connected in his own Claude] |
 
 ## Why this niche
@@ -93,8 +93,8 @@ Draft (see NOTES.md "Price"): **$29 a month (about Rs 8,000)** per store on the 
 
 Check current prices on [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [Neon pricing](https://neon.com/pricing) before quoting.
 
-What the owner said about the price: **[FILL IN his words]** (the figure discussed is Rs 3,000 per month after a free two-month trial from 4 December 2026)
-Price we agreed (or why we did not): **Rs 3,000 per month after the trial was discussed; whether he agreed: [FILL IN, to confirm].**
+What the owner said about the price: **[FILL IN his words]** (free two-month trial from 4 December 2026; then I will ask Rs 1,000 per month)
+Price we agreed (or why we did not): **Not agreed yet: I will offer Rs 1,000 per month at the end of the trial. [FILL IN his answer]**
 
 ## 4. Business value (fill in from the talk)
 
@@ -117,7 +117,7 @@ Follow the three-minute script in NOTES.md, on the live server with the sample s
 | Delivery received, with batch and expiry | [FILL IN] | [FILL IN] | [FILL IN] |
 
 What they liked: **[FILL IN]**
-What confused them or what they asked for next: **He asked to add it in WhatsApp (details to confirm).** [FILL IN anything that confused him]
+What confused them or what they asked for next: **He asked to have it in WhatsApp as well as, or instead of, Claude.** [FILL IN anything that confused him]
 What I will change because of it: **[FILL IN]**
 
 ## 6. Acceptance tests (in the client's words)

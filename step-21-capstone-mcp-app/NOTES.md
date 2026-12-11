@@ -27,7 +27,7 @@ Written by Claude in a project thread on 2026-12-06 at the learner's request. **
 
 ### The client
 
-Stockroom Inventory for a **small neighbourhood medical store** (pharmacy) in Karachi: one owner who is also the manager, two or three counter staff, 300 to 1,500 products, five to ten distributors who visit or take orders by phone or WhatsApp. The client in `CLIENT.md` is **Babar Ali**, owner of Al Noor Medical Store in Sector 20, Landhi Industrial Area, Karachi: a real store owner I showed the app to on 4 December 2026 (stock counts and the dashboard; his words: "Top notch, munna"). He is on a free two-month trial; Rs 3,000 per month after it was discussed (whether he agreed is still to confirm). He asked to add it in WhatsApp: that is future work, not built (an MCP server has no WhatsApp client; it would need a WhatsApp bot in front of the same tools). The acceptance tests are still to do with him.
+Stockroom Inventory for a **small neighbourhood medical store** (pharmacy) in Karachi: one owner who is also the manager, two or three counter staff, 300 to 1,500 products, five to ten distributors who visit or take orders by phone or WhatsApp. The client in `CLIENT.md` is **Babar Ali**, owner of Al Noor Medical Store in Sector 20, Landhi Industrial Area, Karachi: a real store owner I showed the app to on 4 December 2026 (stock counts and the dashboard; his words: "Top notch, munna"). He is on a free two-month trial; after it I will ask him for Rs 1,000 per month (not agreed yet). He asked to use it from WhatsApp instead of Claude: that is future work, not built (an MCP server has no WhatsApp client; it would need a WhatsApp bot in front of the same tools). The acceptance tests are still to do with him.
 
 ### Screens (Core row "Screens in the chat")
 
@@ -139,7 +139,7 @@ Suggested: **Pro plan, $29 a month (about Rs 8,000)** per store, 5,000 tool call
 
 ### Required reading
 
-_To write yourself after reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/) and the three pages after it: which service you would sell first, to whom, and at what price per result._
+After reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): I am the founder of Conclave AI, which builds automations, agentic apps and custom apps. Its operations are paused for now because of funding; once I have some savings I will invest in it again. The first work I will sell is not "software" but a result for one shop: **stock that never runs out and medicines that are returned before they expire**, delivered as Stockroom Inventory for small neighbourhood medical stores in Karachi. My first customer is Babar Ali (Al Noor Medical Store, Landhi): a free two-month trial, then **Rs 1,000 per store per month**, a price a small store can say yes to. He already asked for it on WhatsApp, so that is the next thing to build. After that I want to build more MCP apps for clients: a hospital management system (I plan to meet a doctor first) and a dashboard for local medspas, which I am already working on but need a real client to finish.
 
 ### Links
 
@@ -193,7 +193,7 @@ _To write yourself after reading [Sell the work, not the software](https://agent
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots showing at least three screens chosen from intent in Claude and in ChatGPT (dashboard, stock table, expiry list, reorder form, received PO)
 - [ ] Demo video (up to three minutes) and its link (`step-21-demo.mp4` made; link still to add)
-- [ ] Required reading paragraph
+- [x] Required reading paragraph (see "Required reading")
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [ ] Project defence video (not done)
 - [x] Reflection (draft, to be reworded in my own words): see below
