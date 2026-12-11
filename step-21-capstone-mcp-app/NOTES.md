@@ -145,7 +145,7 @@ After reading [Sell the work, not the software](https://agentfactory.panaversity
 
 ### Links
 
-- Project defence video: _add the link_
+- Project defence video: https://youtu.be/u6WLBao0mTs
 - Three-minute demo video: `step-21-demo.mp4` in this folder (72 s, captioned, no voice; recorded on production on 8 Dec 2026). Upload it (YouTube unlisted or Google Drive) and add the link here: _add the link_
 
 ## Client testing, pharmacy niche (2026-12-08, production, Al-Noor Medical Store (demo))
@@ -197,7 +197,7 @@ After reading [Sell the work, not the software](https://agentfactory.panaversity
 - [ ] Demo video (up to three minutes) and its link (`step-21-demo.mp4` made; link still to add)
 - [x] Required reading paragraph (draft from my words, to reword; see "Required reading")
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [ ] Project defence video (not done)
+- [x] Project defence video: https://youtu.be/u6WLBao0mTs
 - [x] Reflection (draft, to be reworded in my own words): see below
 - [x] Tagged `step-21-done` and pushed
 - [ ] Submitted once through the form (not done)
@@ -213,3 +213,5 @@ Fixes after the eval (2026-12-10, evening; deployed to production the same night
 - `npm run deploy:production` from commit e7a1f5e. Previous version `c6722123-8e40-4617-b3d4-bc3c7201ca66`, new version `647f2c48-a8f9-40ba-a297-5498f1b7d6a5`.
 - Rollback if needed: `npm run rollback:production -- c6722123-8e40-4617-b3d4-bc3c7201ca66` (code only; no data or schema changed).
 - Checked live in claude.ai: asking to order 5 strips of Omeprazole 20mg made `create_purchase_order` show the confirmation form ("This will place a purchase order with Indus Pharma Supply for: 5 x Omeprazole 20mg capsules (strip of 14) ... To confirm, type: order"). I declined it, and the server reported that nothing was changed. Screenshot: `claude-po-confirmation-2026-12-10.png`.
+
+Stripe in production (2026-12-11): step 21 got its own Stripe test-mode webhook endpoint (`/stripe/webhook`); after a test-card checkout the demo store moved from Free to Pro (active, 5,000 units), shown in the defence video.
