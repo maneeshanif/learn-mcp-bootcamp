@@ -139,7 +139,9 @@ Suggested: **Pro plan, $29 a month (about Rs 8,000)** per store, 5,000 tool call
 
 ### Required reading
 
-After reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): I am the founder of Conclave AI, which builds automations, agentic apps and custom apps. Its operations are paused for now because of funding; once I have some savings I will invest in it again. The first work I will sell is not "software" but a result for one shop: **stock that never runs out and medicines that are returned before they expire**, delivered as Stockroom Inventory for small neighbourhood medical stores in Karachi. My first customer is Babar Ali (Al Noor Medical Store, Landhi): a free two-month trial, then **Rs 1,000 per store per month**, a price a small store can say yes to. He already asked for it on WhatsApp, so that is the next thing to build. After that I want to build more MCP apps for clients: a hospital management system (I plan to meet a doctor first) and a dashboard for local medspas, which I am already working on but need a real client to finish.
+_Draft from what I told Claude; to reword in my own words._
+
+After reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): I am the founder of Conclave AI, which makes automations, agentic apps and custom apps, and I sell SaaS. Its operations are paused for now because of funding; once I have some savings I will invest in it again. The first work I will sell is not "software" but a result for one shop: **stock that never runs out and medicines that are returned before they expire**, delivered as Stockroom Inventory for small neighbourhood medical stores in Karachi. My first customer is Babar Ali (Al Noor Medical Store, Landhi): a free two-month trial, then a planned **Rs 1,000 per store per month** (he has not agreed yet; I will visit him soon). He asked for it on WhatsApp too, so that is the next thing to build. After this I am creating more MCP apps for clients: a hospital management system (I plan to meet a doctor first) and a dashboard for local medspas, which I am already working on but need a real client to finish.
 
 ### Links
 
@@ -193,7 +195,7 @@ After reading [Sell the work, not the software](https://agentfactory.panaversity
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots showing at least three screens chosen from intent in Claude and in ChatGPT (dashboard, stock table, expiry list, reorder form, received PO)
 - [ ] Demo video (up to three minutes) and its link (`step-21-demo.mp4` made; link still to add)
-- [x] Required reading paragraph (see "Required reading")
+- [x] Required reading paragraph (draft from my words, to reword; see "Required reading")
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [ ] Project defence video (not done)
 - [x] Reflection (draft, to be reworded in my own words): see below

@@ -23,7 +23,7 @@ Only what he actually said or did. A blank stays a blank; nothing here is guesse
 | Screens he saw in the demo | The stock counts (stock table) and the inventory dashboard |
 | His reaction, in his own words | "Top notch, munna" (as I remember it from the talk; not a recording) |
 | Would he use it? | Yes, he agreed to try it: I gave it to him free for two months as a trial |
-| Would he pay, and how much per month? | Not agreed yet. After the free two-month trial I will ask him for **Rs 1,000 per month** (I first thought of Rs 3,000 but chose a price a small store can say yes to). [FILL IN his answer] |
+| Would he pay, and how much per month? | Not agreed yet. After the free two-month trial I will ask him for **Rs 1,000 per month**. [FILL IN his answer] |
 | What he asked to change or add | "Instead of Claude, add this in my WhatsApp too": he wants to use it from WhatsApp |
 | How he uses it during the trial | [FILL IN: on my laptop when I visit / connected in his own Claude] |
 
