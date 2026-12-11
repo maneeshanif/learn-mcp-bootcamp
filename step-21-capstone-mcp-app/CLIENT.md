@@ -7,7 +7,7 @@
 | | |
 | --- | --- |
 | Client | **Babar Ali**, owner of **Al Noor Medical Store**, Sector 20, Landhi Industrial Area, Karachi (a real store owner) |
-| How we met | In person. I have known him all my life (since I was born). |
+| How we met | I have known him all my life (since the day I was born). [FILL IN: in person / phone on 4 December] |
 | Date of discovery talk | 4 December 2026 |
 | Date of demo | 4 December 2026 (same visit) |
 | Live server used in the demo | https://learn-mcp-step-21.manees7865.workers.dev/mcp |
@@ -19,14 +19,21 @@ Only what he actually said or did. A blank stays a blank; nothing here is guesse
 
 | Question | His answer (quote where possible) |
 | --- | --- |
-| His stock and expiry problem today | For now he has nothing for it: no system that tells him what is low. [FILL IN the details on my next visit] |
+| His stock and expiry problem today | Not asked yet: how he finds out what is low today, and which days the distributors come. [FILL IN on my next visit] |
 | Screens he saw in the demo | The stock counts (stock table) and the inventory dashboard |
 | His reaction, in his own words | "Top notch, munna" (as I remember it from the talk; not a recording) |
 | Would he use it? | Yes, he agreed to try it: I gave it to him free for two months as a trial |
 | Would he pay, and how much per month? | Not agreed yet. After the free two-month trial I will ask him for **Rs 1,000 per month**. [FILL IN his answer] |
 | What he asked to change or add | "Instead of Claude, add this in my WhatsApp too": he wants to use it from WhatsApp |
 | How he uses it during the trial | [FILL IN: on my laptop when I visit / connected in his own Claude] |
-| My plan from his request | First an email alert (with Resend), then WhatsApp, so he gets a message with what is low today and which days the distributors come. Not built yet; I will brainstorm the design first. |
+| My plan from his request | First an email alert (with Resend), then WhatsApp, so he gets a message about what is low and expiring. Not built yet; I will brainstorm the design first (below). |
+
+### To brainstorm before building the alerts
+
+- What triggers a message: an item falling to its reorder point, a batch entering its expiry window, or a fixed daily summary?
+- How often: once a morning, before each distributor's visit day, or as it happens?
+- Who receives it: only Babar Ali, or his counter staff too (and what they may see)?
+- Which distributor days to plan around, and how he would set them.
 
 ## Why this niche
 
