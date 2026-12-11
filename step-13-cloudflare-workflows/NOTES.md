@@ -51,7 +51,7 @@ Limits I hit (the owner approved each step): the Neon Free plan allows 10 branch
 
 ## Submission checklist
 
-- [ ] Your fork is synced with the bootcamp repo (not checked)
+- [x] Your fork is synced with the bootcamp repo (merged the latest bootcamp updates on 2026-12-11)
 - [x] All code for this step is in `step-13-cloudflare-workflows/` (committed and pushed to my fork)
 - [x] No secrets are committed (`.dev.vars.example` only)
 - [x] The server is deployed to my own Cloudflare account and the `/mcp` URL works

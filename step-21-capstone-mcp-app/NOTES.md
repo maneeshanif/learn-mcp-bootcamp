@@ -184,7 +184,7 @@ After reading [Sell the work, not the software](https://agentfactory.panaversity
 
 ## Submission checklist
 
-- [ ] Your fork is synced with the bootcamp repo (not checked)
+- [x] Your fork is synced with the bootcamp repo (merged the latest bootcamp updates on 2026-12-11)
 - [x] Core code for this step is in `step-21-capstone-mcp-app/` (capstone design items above are not done)
 - [x] No secrets are committed (`.dev.vars.example` only)
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works

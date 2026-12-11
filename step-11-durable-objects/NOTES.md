@@ -43,7 +43,7 @@ Resources made for this step (none shared with step 10): D1 `learn-mcp-step-11-a
 
 ## Submission checklist
 
-- [ ] Your fork is synced with the bootcamp repo (not checked)
+- [x] Your fork is synced with the bootcamp repo (merged the latest bootcamp updates on 2026-12-11)
 - [x] All code for this step is in `step-11-durable-objects/` (committed and pushed to my fork)
 - [x] No secrets are committed (`.dev.vars.example` only)
 - [x] The server is deployed to my own Cloudflare account and the `/mcp` URL works

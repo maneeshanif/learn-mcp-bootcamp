@@ -53,7 +53,7 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 
 ## Submission checklist
 
-- [ ] Your fork is synced with the bootcamp repo (not checked)
+- [x] Your fork is synced with the bootcamp repo (merged the latest bootcamp updates on 2026-12-11)
 - [x] All code for this step is in `step-20-billing-and-distribution/`
 - [x] No secrets are committed (`.dev.vars.example` only; Stripe keys are Wrangler secrets)
 - [x] Staging and production are deployed to my own Cloudflare account and the production `/mcp` URL works

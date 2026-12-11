@@ -42,7 +42,7 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 
 ## Submission checklist
 
-- [ ] Your fork is synced with the bootcamp repo (not checked)
+- [x] Your fork is synced with the bootcamp repo (merged the latest bootcamp updates on 2026-12-11)
 - [x] All code for this step is in `step-17-testing-and-observability/`
 - [x] No secrets are committed (`.dev.vars.example` only)
 - [x] The server is deployed to my own Cloudflare account and the `/mcp` URL works
