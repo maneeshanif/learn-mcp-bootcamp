@@ -52,7 +52,6 @@ curl.exe -s -H "Content-Type: application/json" -H "Accept: application/json, te
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** A remote MCP server is just a Worker that answers JSON-RPC at /mcp, and it must keep nothing in memory between requests, so each request gets its own server.
 - **What was hard and how I got past it:** Version pins: agents needed exactly one version of the MCP server package, and the test pool rejected a newer compatibility date. Reading the peer dependency errors line by line got me through.

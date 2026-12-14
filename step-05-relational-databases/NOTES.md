@@ -157,7 +157,7 @@ Every foreign key includes `org_id`, so a row can only point at a row of its own
 - [x] NOTES.md starts with the live `/mcp` URL
 - [x] Reflection below
 - [x] Tagged `step-05-done`
-- [ ] Submitted through the form
+- [x] Submitted through the form
 
 ## Reflection
 

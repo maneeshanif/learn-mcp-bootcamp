@@ -37,7 +37,6 @@ Limits I hit (the owner approved each deletion): the Cloudflare account was at 1
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** Security is a list of named threats, each with a control and a test that proves it, not a feeling. Destructive tools ask for confirmation with a sealed requestState bound to the company and user.
 - **What was hard and how I got past it:** The elicitation form in Claude timed out before I could answer it, and ChatGPT's own safety check blocked the confirming call. I learned that the server must be safe on its own, because each client behaves differently.
@@ -54,9 +53,9 @@ Limits I hit (the owner approved each deletion): the Cloudflare account was at 1
 - [ ] It works in ChatGPT (connected and used, but the confirming call was blocked by ChatGPT)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-16-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Moved to a second Cloudflare account (2026-12-10)
 

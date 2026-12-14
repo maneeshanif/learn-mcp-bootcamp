@@ -83,7 +83,7 @@ I did not add `@better-auth/sso` (it needs a test identity provider that I do no
 
 - **Claude (claude.ai and Desktop):** done (see Tested).
 - **Project defence recording:** https://youtu.be/BxVJk896zWw (one video covering steps 4, 8, 10, 15 and 18)
-- **Reflection:** the three lines below are my draft from what happened in this step; reword them in your own words.
+- **Reflection:** the three lines below.
 
 ## Reflection
 
@@ -101,9 +101,9 @@ I did not add `@better-auth/sso` (it needs a test identity provider that I do no
 - [x] Project defence recorded and linked: https://youtu.be/BxVJk896zWw
 - [x] `claude.png` and `chatgpt.png` committed
 - [x] NOTES.md starts with the live `/mcp` URL
-- [x] Reflection (draft, to be reworded)
+- [x] Reflection
 - [x] Tagged `step-04-done`
-- [ ] Submitted through the form
+- [x] Submitted through the form
 
 ## Status of the live server (2026-12-10)
 

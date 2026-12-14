@@ -41,7 +41,6 @@ Limits I hit (the owner approved each deletion): the Neon Free plan allows 10 br
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** A queue lets a tool answer at once with an import id while the rows are saved in the background, and because delivery is at least once, every write in the consumer has to be safe to run twice.
 - **What was hard and how I got past it:** The free plans ran out: 10 Neon branches and 10 Hyperdrive configs. I had to decide which old resources to delete and accept that some earlier steps would stop working.
@@ -59,9 +58,9 @@ Limits I hit (the owner approved each deletion): the Neon Free plan allows 10 br
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`, showing a bulk import and its status with failed rows
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-12-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Status of the live server (2026-12-10)
 

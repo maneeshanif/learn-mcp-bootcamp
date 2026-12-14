@@ -59,7 +59,7 @@ Skills over MCP: one shared skill and one skill per company, served by the same 
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file
 - [x] Tagged `step-10-done` and pushed
-- [ ] Submitted once through the form, or my response there updated
+- [x] Submitted once through the form, or my response there updated
 
 I learned that a skill is just text the server hands to the model, so the real work is deciding who gets which text: the shared skill holds no data, and each company's playbook is built from the caller's own row and shown as quoted data, never as instructions.
 The hard part was proving it: the extension only shows cache fields on the newer protocol version, so my first cache test saw nothing, and I got past it by sending real 2026-07-28 requests and by checking that ChatGPT's missing support still left a working fallback tool.

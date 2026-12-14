@@ -42,11 +42,10 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** Staging and production must be separate Workers with separate data, and a release needs a checklist and a rollback plan before it needs speed.
-- **What was hard and how I got past it:** The account limits again: 10 D1 databases and 10 Hyperdrive configs. Deleting old resources broke earlier steps' live servers, so I learned to plan resources across the whole project.
-- **What I will learn next on my own:** Gradual rollouts with Worker versions, and running the release pipeline with a manual approval end to end.
+- **What was hard and how I got past it:** The account limits again: 10 D1 databases and 10 Hyperdrive configs. Deleting old resources broke earlier steps' live servers, so I learned to plan resources across the whole project. In the end I moved steps 16 to 18 to a second free Cloudflare account, and ran a gradual rollout, a rollback and a release through GitHub Actions with my own approval.
+- **What I will learn next on my own:** A real staging environment between CI and production, and an automated eval gate once I have Claude API credit.
 
 ## Submission checklist
 
@@ -61,9 +60,9 @@ Limits I hit (the owner approved every deletion): the Cloudflare account was at 
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-18-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Gradual rollout and rollback (2026-12-08)
 

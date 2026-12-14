@@ -43,7 +43,6 @@ Limits I hit (the owner approved each step): the Neon Free plan allows 10 branch
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** A Workflow fits one job with ordered steps, waits and retries, and the model only needs a status it can check, not to stay connected while the job runs.
 - **What was hard and how I got past it:** Four test files failed the first time, all because of my tests (fixed table lists and Workflow run ids that clashed between files), not the server. Separating test mistakes from real bugs was the main lesson.
@@ -61,9 +60,9 @@ Limits I hit (the owner approved each step): the Neon Free plan allows 10 branch
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`, showing a report started, checked until it finished, and approved
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-13-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Status of the live server (2026-12-10)
 

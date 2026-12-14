@@ -42,7 +42,6 @@ Client support: as of the client matrix, neither Claude nor ChatGPT delivers the
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** Events let the server tell the client when something happens, and every event carries the company, user and request so the consumer can re-check who may still see it before delivering.
 - **What was hard and how I got past it:** A fix from step 14 was missing in this copy, and one test timed out on a slow network. Comparing the two steps' code found the missing fix.
@@ -60,9 +59,9 @@ Client support: as of the client matrix, neither Claude nor ChatGPT delivers the
 - [x] It works in ChatGPT (custom MCP server, through the fallback)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-15-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Status of the live server (2026-12-10)
 

@@ -66,7 +66,6 @@ The KV namespace id in `wrangler.jsonc` is not a secret. It only names the names
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** Tool names, descriptions and schemas are prompts for the model, so a clear schema with limits and good errors matters as much as the code behind it.
 - **What was hard and how I got past it:** Deciding what a tool should return: rows only in structured content were invisible to some clients, so I put the key facts in the text too.

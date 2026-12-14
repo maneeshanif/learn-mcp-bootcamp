@@ -64,7 +64,7 @@ Final full `npm test` (real Neon test branch, Workers runtime, test embedder): *
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file
 - [x] Tagged `step-09-done` and pushed
-- [ ] Submitted once through the form, or my response there updated
+- [x] Submitted once through the form, or my response there updated
 
 ## Reflection
 

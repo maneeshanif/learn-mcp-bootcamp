@@ -103,7 +103,7 @@ After the upstream merge (2026-12-03) the test plugin moved from the renamed `@c
 - [x] `claude.png` and `chatgpt.png` committed (they show the summary run through the tools, not a note attached as a resource or the prompt menu)
 - [x] NOTES.md starts with the live `/mcp` URL
 - [x] Tagged `step-03-done`
-- [ ] Submitted through the form
+- [x] Submitted through the form
 
 ## Reflection
 

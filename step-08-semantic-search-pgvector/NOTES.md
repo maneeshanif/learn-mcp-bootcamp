@@ -63,7 +63,7 @@ Link: _to be added after I record it_
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file
 - [x] Tagged `step-08-done` and pushed
-- [ ] Submitted once through the form, or my response there updated
+- [x] Submitted once through the form, or my response there updated
 
 ## Reflection
 

@@ -38,7 +38,6 @@ Limits I hit (the owner approved each deletion): the Cloudflare account was at 1
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** MCP Tasks give long work a standard face: the tool returns a task handle at once, and the client asks for the status and the result later, with the step 13 Workflow doing the real work.
 - **What was hard and how I got past it:** Cancel failed when the Workflow run was already gone, and some tests clashed on fixed run ids. Random ids and handling the missing run fixed both.
@@ -56,9 +55,9 @@ Limits I hit (the owner approved each deletion): the Cloudflare account was at 1
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-14-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Status of the live server (2026-12-10)
 

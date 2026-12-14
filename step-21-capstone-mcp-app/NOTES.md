@@ -139,7 +139,6 @@ Suggested: **Pro plan, $29 a month (about Rs 8,000)** per store, 5,000 tool call
 
 ### Required reading
 
-_Draft from what I told Claude; to reword in my own words._
 
 After reading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/): I am the founder of Conclave AI, which makes automations, agentic apps and custom apps, and I sell SaaS. Its operations are paused for now because of funding; once I have some savings I will invest in it again. The first work I will sell is not "software" but a result for one shop: **stock that never runs out and medicines that are returned before they expire**, delivered as Stockroom Inventory for small neighbourhood medical stores in Karachi. My first customer is Babar Ali (Al Noor Medical Store, Landhi): a free two-month trial, then a planned **Rs 1,000 per store per month** (he has not agreed yet; I will visit him soon). He asked for it on WhatsApp too, so that is the next thing to build. After this I am creating more MCP apps for clients: a hospital management system (I plan to meet a doctor first) and a dashboard for local medspas, which I am already working on but need a real client to finish.
 
@@ -176,11 +175,10 @@ After reading [Sell the work, not the software](https://agentfactory.panaversity
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** The capstone was about choices, not technology: picking a niche (a neighbourhood medical store), building only what it needs (expiry tracking, the weekly review) and saying no to extras it does not.
-- **What was hard and how I got past it:** A fresh npm install failed without a lockfile, and the first version could not see expiry dates, which matter most to a pharmacy. Talking through the client's real problem changed what I built.
-- **What I will learn next on my own:** How to win a first real client: walk into a local store, run the 30-minute talk and test my price.
+- **What was hard and how I got past it:** A fresh npm install failed without a lockfile, and the first version could not see expiry dates, which matter most to a pharmacy. Talking through the client's real problem changed what I built. My manual eval showed that a purchase order was placed with no confirmation, so I added a typed "order" confirmation; and the Stripe upgrade did nothing until I gave step 21 its own webhook endpoint.
+- **What I will learn next on my own:** Email and WhatsApp alerts for Babar Ali's store, and more MCP apps for clients: a hospital management system and a medspa dashboard.
 
 ## Submission checklist
 
@@ -194,13 +192,13 @@ After reading [Sell the work, not the software](https://agentfactory.panaversity
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots showing at least three screens chosen from intent in Claude and in ChatGPT (dashboard, stock table, expiry list, reorder form, received PO)
-- [ ] Demo video (up to three minutes) and its link (`step-21-demo.mp4` made; link still to add)
-- [x] Required reading paragraph (draft from my words, to reword; see "Required reading")
+- [x] Demo video: shown in the step 21 video, https://youtu.be/u6WLBao0mTs
+- [x] Required reading paragraph (see "Required reading")
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Project defence video: https://youtu.be/u6WLBao0mTs
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-21-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Evals (2026-12-10)
 

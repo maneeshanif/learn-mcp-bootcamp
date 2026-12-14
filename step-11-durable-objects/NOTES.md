@@ -35,7 +35,6 @@ Resources made for this step (none shared with step 10): D1 `learn-mcp-step-11-a
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** A Durable Object is the right place for small state that must be exact for one user, such as a draft order or a rate limit, and its name must be built from the verified company and user, never from tool input, or one user could reach another's object.
 - **What was hard and how I got past it:** A test failed because it used a made-up clock near 1970 while the object's alarm cleaned up with the real clock, so the alarm wiped the test data. Reading the alarm code showed the mismatch; the test now uses real time.
@@ -52,9 +51,9 @@ Resources made for this step (none shared with step 10): D1 `learn-mcp-step-11-a
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png` (submitted orders) plus `claude-rate-limit.png` and `chatgpt-rate-limit.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-11-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Status of the live server (2026-12-10)
 

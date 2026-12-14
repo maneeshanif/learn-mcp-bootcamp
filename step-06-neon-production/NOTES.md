@@ -83,7 +83,7 @@ The query check runs every query a tool uses twice for the same company: once as
 - [x] NOTES.md starts with the live `/mcp` URL
 - [x] Reflection below
 - [x] Tagged `step-06-done`
-- [ ] Submitted through the form
+- [x] Submitted through the form
 
 ## Reflection
 

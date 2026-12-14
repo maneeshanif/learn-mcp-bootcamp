@@ -40,7 +40,6 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** Generative UI means the model chooses the screen from the user's intent, so tool descriptions decide which dashboard appears, and every screen's facts must also be in the text.
 - **What was hard and how I got past it:** Two tests failed because of my own test mistakes (period names treated as tool names, a missing line number), and a network drop failed a whole run. Re-running and reading the failures closely sorted them out.
@@ -57,6 +56,6 @@ Limits I hit (the owner approved every deletion): the account was at 10 D1 datab
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-19-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form

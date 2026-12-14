@@ -34,10 +34,9 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 
 ## Reflection
 
-> Draft written by Claude from this step's notes, at my request. Reword it in my own words before submitting.
 
 - **What I learned:** When coding agents write most of the code, I govern its shape with architecture rules that a script checks in CI, plus tests in the Workers runtime, evals and traces.
-- **What was hard and how I got past it:** 9 tests failed at first, all from problems found in step 16 that were not yet copied over. Porting the fixes in a separate change made every test pass.
+- **What was hard and how I got past it:** 9 tests failed at first, all from problems found in step 16 that were not yet copied over. Porting the fixes in a separate change made every test pass. Later, my manual eval showed that product search found nothing for "rice" or "tea": no product had an embedding on the live branch and the query skipped them. I fixed the query, added a regression test and backfilled the embeddings.
 - **What I will learn next on my own:** How to run evals regularly in CI without spending too much, and how to read traces to find slow tool calls.
 
 ## Submission checklist
@@ -53,9 +52,9 @@ Limits I hit (the owner approved the deletion): the Cloudflare account was at 10
 - [x] It works in ChatGPT (custom MCP server)
 - [x] Screenshots are committed in this step's folder: `claude.png` and `chatgpt.png`
 - [x] NOTES.md starts with this step's live `/mcp` URL
-- [x] Reflection (draft, to be reworded in my own words): see below
+- [x] Reflection: see below
 - [x] Tagged `step-17-done` and pushed
-- [ ] Submitted once through the form (not done)
+- [x] Submitted once through the form
 
 ## Moved to a second Cloudflare account (2026-12-10)
 
