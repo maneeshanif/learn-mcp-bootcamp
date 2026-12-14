@@ -54,7 +54,7 @@ Skills over MCP: one shared skill and one skill per company, served by the same 
 - [x] Tenant isolation: the shared skill holds no company's data and uses only company-scoped tools, each company's playbook is listed and served only to that company (tested through `skills/list`, `skills/get` and `resources/read`), and per-company results are never cached as public
 - [x] It works in claude.ai (skills listed, approval prompt, skill used; NOTES records ChatGPT's lack of support)
 - [x] It works in ChatGPT (custom MCP server), with the extension not supported there and the fallback tool recorded above
-- [ ] Project defence recorded and its link added to this step's NOTES.md. Link: _to be added after I record it_
+- [x] Project defence recorded and its link added to this step's NOTES.md. Link: https://youtu.be/BxVJk896zWw (one video covering steps 4, 8, 10, 15 and 18)
 - [x] Screenshots are committed in this step's folder (`claude.png`, `chatgpt.png`, plus the skills list, the approval prompt and the admin update)
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file

@@ -42,7 +42,7 @@ Final full `npm test` (real Neon test branch, Workers runtime, test embedder): *
 - The embedder is one model; replacing it means re-embedding every passage (the `npm run embed` script and `add_policy_document` do that).
 - Search by meaning is approximate, and the threshold of 0.55 was tuned on a small question set (12 questions). A real client needs a bigger set before trusting it.
 - ChatGPT's product search was not run, and the Acme-company answer was seen in ChatGPT only (the standard company in Claude only).
-- The project defence video (a milestone step) still has to be recorded by me.
+- Project defence video: https://youtu.be/BxVJk896zWw (one video covering steps 4, 8, 10, 15 and 18)
 
 ## Project defence
 
@@ -58,7 +58,7 @@ Link: _to be added after I record it_
 - [x] Tenant isolation: passages and embeddings are under forced row-level security, and a test proves one company's search never returns another company's passage (shared and dedicated database)
 - [x] It works in claude.ai
 - [x] It works in ChatGPT (custom MCP server)
-- [ ] Project defence recorded and its link added above
+- [x] Project defence recorded and its link added above: https://youtu.be/BxVJk896zWw
 - [x] Screenshots are committed in this step's folder (`claude.png`, `chatgpt.png`, plus abstention and product shots), showing a cited policy answer and an abstention in Claude and ChatGPT
 - [x] NOTES.md starts with this step's live `/mcp` URL
 - [x] Reflection: the last three lines of this file

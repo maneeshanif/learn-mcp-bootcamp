@@ -70,3 +70,7 @@ I deployed this step as its own Worker, `learn-mcp-step-15`, and tested it live 
 Later, to stay inside Cloudflare's free-plan limits (10 D1 databases and 10 Hyperdrive configs per account), I deleted its D1 sign-in database and its Hyperdrive configs to make room for the next steps, so its URL now asks for sign-in but can no longer sign anyone in or reach its data.
 The code, migrations, `step-15-done` tag and screenshots stay in the repo, and the step can be redeployed with `npm run deploy` after recreating those resources (see [costs and cleanup](../docs/costs-and-cleanup.md)).
 Steps 16, 17 and 18 were redeployed on 2026-12-10 to a second free Cloudflare account and are live again; steps 19 to 21 stay on my main account.
+
+## Project defence
+
+- Project defence video: https://youtu.be/BxVJk896zWw (one video covering steps 4, 8, 10, 15 and 18)

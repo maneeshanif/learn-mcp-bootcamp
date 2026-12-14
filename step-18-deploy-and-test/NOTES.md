@@ -104,3 +104,7 @@ What this simplified version leaves out, compared with the step's design:
 - No database migrations in CI, so no Neon owner connection string is stored on GitHub: migrations are run by hand before approving.
 
 First release through it: run 48673777826 (manual run, 2026-12-10). Tests passed, the eval gate passed (19/23), I approved the `production` deployment on GitHub, the deploy to the second account succeeded, and the smoke check passed.
+
+## Project defence
+
+- Project defence video: https://youtu.be/BxVJk896zWw (one video covering steps 4, 8, 10, 15 and 18)
